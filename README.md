@@ -4,6 +4,8 @@ Peta menggunakan Leaflet.js dan GeoJSON batas administrasi provinsi Indonesia. B
 
 ## Menjalankan di VS Code
 
+random
+
 1. Buka folder proyek ini di VS Code.
 2. Pastikan komputer terhubung ke internet. Leaflet dan file GeoJSON dimuat dari CDN dan GitHub.
 3. Jika belum ada, pasang ekstensi **Live Server** dari panel Extensions.
