@@ -60,6 +60,8 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 
 - `index.html` — mengarahkan ke halaman utama.
 - `home.html` — halaman utama dan review perantau.
+- `assets/merantau-video.html` — animasi merantau yang dibuka dari video
+  utama pada halaman Home.
 - `peta.html` — peta interaktif, daftar ibu kota, dan popup profil daerah.
 - `tips.html` — tips sebelum dan selama merantau.
 - `kuis.html` — informasi kuesioner.

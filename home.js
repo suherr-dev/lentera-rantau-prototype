@@ -399,15 +399,13 @@
   document.getElementById('allReviews').onclick = showAll;
   document.getElementById('play').onclick = () => {
     openModal('Video Lentera Rantau', (element) => {
-      const placeholder = document.createElement('div');
-      placeholder.className = 'placeholder video';
-      placeholder.innerHTML = '<span class="play">▶</span>';
-      element.append(placeholder);
-
-      const message = document.createElement('p');
-      message.className = 'center muted';
-      message.textContent = 'Video belum tersedia.';
-      element.append(message);
+      const video = document.createElement('iframe');
+      video.className = 'merantau-animation-frame';
+      video.src = 'assets/merantau-video.html';
+      video.title = 'Video animasi Merantau: sebelum berangkat';
+      video.setAttribute('sandbox', 'allow-scripts');
+      video.setAttribute('allow', 'autoplay');
+      element.append(video);
     });
   };
 })();
