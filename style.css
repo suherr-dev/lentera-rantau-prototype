@@ -723,12 +723,7 @@ dialog h2 {
 }
 
 .capital-item {
-  display: grid;
-  position: relative;
-  grid-template-columns: 14px 1fr;
-  align-items: center;
-  gap: 4px;
-  column-gap: 8px;
+  display: block;
   padding: 11px 13px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -736,8 +731,26 @@ dialog h2 {
   text-align: left;
 }
 
-.capital-item .capital-color {
-  grid-row: span 2;
+.capital-item-select {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+
+.capital-item-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.capital-item-identity {
+  display: grid;
+  gap: 3px;
 }
 
 .capital-item-city {
@@ -747,9 +760,36 @@ dialog h2 {
 }
 
 .capital-item-province {
-  grid-column: 2;
   color: #777;
   font-size: 12px;
+}
+
+.capital-item-stat,
+.capital-item-field {
+  display: block;
+  margin-top: 6px;
+  color: #5f665e;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.capital-item-stat + .capital-item-stat {
+  padding-top: 6px;
+  border-top: 1px solid #eee6d7;
+}
+
+.capital-item-section-title {
+  display: block;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e5dcc9;
+  color: var(--green);
+  font: 700 15px Georgia, serif;
+}
+
+.capital-item-field b {
+  color: var(--green);
 }
 
 .capital-popup {
@@ -820,10 +860,8 @@ dialog h2 {
 
 .capital-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 9px;
-  max-height: 350px;
-  overflow: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   padding: 2px;
 }
 
@@ -849,7 +887,7 @@ dialog h2 {
   }
 
   .capital-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1025,15 +1063,12 @@ dialog h2 {
   }
 
   .capital-grid {
-    max-height: 40vh;
     gap: 7px;
   }
 
   .capital-item {
     min-width: 0;
-    min-height: 56px;
     padding: 9px;
-    column-gap: 6px;
   }
 
   .capital-item-city {
@@ -1140,7 +1175,7 @@ dialog h2 {
   }
 
   .capital-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
   }
 }
 

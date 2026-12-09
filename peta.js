@@ -88,13 +88,16 @@
     Bandung: { level: 'medium', count: 22033 },
     Surabaya: { level: 'low', count: null },
   };
-  const featuredProvinces = new Set([
+  const featuredProvinces = [
     'Jawa Barat',
     'Jawa Timur',
     'Jawa Tengah',
     'Sumatera Utara',
     'Banten',
-  ]);
+  ];
+  const featuredProvinceOrder = new Map(
+    featuredProvinces.map((province, index) => [province, index]),
+  );
   const provinceProfiles = {
     Aceh: {
       overview:
@@ -739,11 +742,15 @@
     capitalGrid.replaceChildren();
     const matches = capitals.filter(
       (capital) =>
-        featuredProvinces.has(capital.province) &&
+        featuredProvinceOrder.has(capital.province) &&
         (!normalizedQuery ||
           (capital.city + ' ' + capital.province)
             .toLocaleLowerCase('id')
             .includes(normalizedQuery)),
+    ).sort(
+      (first, second) =>
+        featuredProvinceOrder.get(first.province) -
+        featuredProvinceOrder.get(second.province),
     );
 
     if (!matches.length) {
@@ -752,9 +759,16 @@
     }
 
     matches.forEach((capital) => {
+      const card = document.createElement('article');
+      card.className = 'capital-item';
+
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'capital-item';
+      button.className = 'capital-item-select';
+      button.setAttribute(
+        'aria-label',
+        capital.city + ' — ' + capital.province + ', tampilkan di peta',
+      );
 
       const marker = document.createElement('span');
       marker.className =
@@ -770,9 +784,77 @@
       province.className = 'capital-item-province';
       province.textContent = capital.province;
 
-      button.append(marker, city, province);
+      const identity = document.createElement('span');
+      identity.className = 'capital-item-identity';
+      identity.append(city, province);
+
+      const heading = document.createElement('span');
+      heading.className = 'capital-item-heading';
+      heading.append(marker, identity);
+      button.append(heading);
+      card.append(button);
+
+      const currentPopulation = document.createElement('span');
+      currentPopulation.className = 'capital-item-stat';
+      currentPopulation.textContent =
+        'Penduduk provinsi (Dukcapil Semester I 2026): ' +
+        formatPopulation(capital.dukcapil2026);
+      card.append(currentPopulation);
+
+      const censusPopulation = document.createElement('span');
+      censusPopulation.className = 'capital-item-stat';
+      censusPopulation.textContent =
+        'Penduduk provinsi (BPS SP2020): ' +
+        (capital.bps2020 == null
+          ? 'Belum dirinci untuk provinsi hasil pemekaran'
+          : formatPopulation(capital.bps2020));
+      card.append(censusPopulation);
+
+      const diaspora = document.createElement('span');
+      diaspora.className = 'capital-item-stat';
+      if (capital.diaspora) {
+        const names = { high: 'Tinggi', medium: 'Sedang', low: 'Rendah' };
+        diaspora.textContent =
+          'Konsentrasi perantau Minang: ' +
+          names[capital.diaspora.level] +
+          (capital.diaspora.count == null
+            ? ''
+            : ' (' +
+              formatPopulation(capital.diaspora.count) +
+              ', data 2010)');
+      } else {
+        diaspora.textContent =
+          'Data konsentrasi perantau Minang: belum tersedia untuk kota ini.';
+      }
+      card.append(diaspora);
+
+      const profileTitle = document.createElement('span');
+      profileTitle.className = 'capital-item-section-title';
+      profileTitle.textContent = 'Profil daerah';
+      card.append(profileTitle);
+
+      const overview = document.createElement('span');
+      overview.className = 'capital-item-field';
+      overview.textContent = capital.profile.overview;
+      card.append(overview);
+
+      [
+        ['Suku bangsa/adat', capital.profile.ethnicity],
+        ['Pakaian adat', capital.profile.attire],
+        ['Makanan khas', capital.profile.food],
+        ['Tempat wisata terkenal', capital.profile.tourism],
+      ].forEach(([label, value]) => {
+        const field = document.createElement('span');
+        field.className = 'capital-item-field';
+
+        const fieldLabel = document.createElement('b');
+        fieldLabel.textContent = label + ': ';
+        field.append(fieldLabel, document.createTextNode(value));
+        card.append(field);
+      });
+
       button.onclick = () => focusCapital(capital);
-      capitalGrid.append(button);
+      capitalGrid.append(card);
     });
   }
 
