@@ -88,6 +88,13 @@
     Bandung: { level: 'medium', count: 22033 },
     Surabaya: { level: 'low', count: null },
   };
+  const featuredProvinces = new Set([
+    'Jawa Barat',
+    'Jawa Timur',
+    'Jawa Tengah',
+    'Sumatera Utara',
+    'Banten',
+  ]);
   const provinceProfiles = {
     Aceh: {
       overview:
@@ -732,10 +739,11 @@
     capitalGrid.replaceChildren();
     const matches = capitals.filter(
       (capital) =>
-        !normalizedQuery ||
-        (capital.city + ' ' + capital.province)
-          .toLocaleLowerCase('id')
-          .includes(normalizedQuery),
+        featuredProvinces.has(capital.province) &&
+        (!normalizedQuery ||
+          (capital.city + ' ' + capital.province)
+            .toLocaleLowerCase('id')
+            .includes(normalizedQuery)),
     );
 
     if (!matches.length) {
