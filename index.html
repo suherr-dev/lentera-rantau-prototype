@@ -3,19 +3,124 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="0; url=home.html">
     <title>Lentera Rantau</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    >
     <link rel="stylesheet" href="style.css">
-  </head>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
+  </head>       
   <body>
-    <p>
-      Membuka halaman utama Lentera Rantau.
-      <a href="home.html">Klik di sini jika halaman tidak terbuka otomatis.</a>
-    </p>
-    <footer class="site-footer">
-      <div class="footer-brand">Lentera Rantau</div>
-      <p>Informatics student &amp; Web developer enthusiast</p>
-      <p class="footer-copyright">@ 2026 Kelompok 2</p>
-    </footer>
+    <header>
+      <nav aria-label="Navigasi utama">
+        <a class="icon" href="#home" aria-label="Home">⌂</a>
+        <a class="peta" href="#peta">PETA</a>
+        <a class="tips" href="#tips">TIPS</a>
+        <a class="quiz" href="#quiz">KUIS</a>
+        <button class="icon" id="search" aria-label="Cari daerah">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7"></circle>
+            <path d="m15 15 7 7"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" class="page">
+        <h1>Lentera Rantau</h1>
+        <button class="video placeholder" id="play" aria-label="Buka video">
+          <span class="play">▶</span>
+        </button>
+        <p class="intro">
+          Sebuah video tentang budaya Minangkabau<br>
+          dan cerita merantau, menjaga rindu, menyalakan harapan.
+        </p>
+        <div class="review-grid" id="homeReviews"></div>
+        <button class="more" id="allReviews">
+          ➜ Lihat review selengkapnya
+        </button>
+      </section>
+
+      <section id="peta" class="page" hidden>
+        <div class="map-frame">
+          <h2>Peta Ibu Kota Provinsi Indonesia</h2>
+          <p class="map-intro">
+            Batas wilayah menggunakan GeoJSON. Klik penanda kota untuk melihat
+            jumlah penduduk provinsinya.
+          </p>
+          <div class="map-wrap">
+            <div
+              id="leafletMap"
+              class="leaflet-map"
+              role="application"
+              aria-label="Peta interaktif 38 provinsi Indonesia"
+            ></div>
+            <div id="mapStatus" class="map-status" role="status">
+              Memuat batas provinsi Indonesia…
+            </div>
+          </div>
+          <div class="map-toolbar">
+            <div
+              id="populationLegend"
+              class="map-legend"
+              aria-label="Kategori data perantau Minangkabau"
+            ></div>
+            <button id="fitMap" type="button" class="map-fit-button">
+              Tampilkan seluruh Indonesia
+            </button>
+          </div>
+          <p class="map-source-note">
+            Lokasi penanda ibu kota memakai koordinat kota perkiraan. Angka
+            penduduk adalah total tingkat provinsi, bukan jumlah penduduk kota
+            ibu kota. Data kota perantau yang belum tersedia tidak diberi
+            kategori.
+          </p>
+          <label class="capital-search-label" for="capitalFilter">
+            Cari atau pilih ibu kota
+          </label>
+          <input
+            id="capitalFilter"
+            class="search-input capital-filter"
+            type="search"
+            placeholder="Cari ibu kota atau provinsi…"
+            aria-label="Cari ibu kota atau provinsi"
+          >
+          <div class="capital-grid" id="capitals"></div>
+        </div>
+      </section>
+
+      <section id="tips" class="page" hidden>
+        <h1 class="green">Tips Perantau</h1>
+        <div id="tipGroups"></div>
+      </section>
+
+      <section id="quiz" class="page" hidden>
+        <h2>Kuesioner Perantauan Orang Minangkabau</h2>
+        <div class="quiz-panel">
+          <div class="placeholder quiz-image" aria-label="Tempat gambar"></div>
+          <p>
+            Kuesioner ini bertujuan untuk mengetahui pengalaman dan pandangan
+            orang Minangkabau tentang tradisi merantau, baik yang sudah maupun
+            belum merantau.
+          </p>
+          <button class="primary" id="formLink">Isi Kuesioner</button>
+          <p class="muted">Kuesioner akan terbuka di tab baru.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <button class="close" aria-label="Tutup">×</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+    </dialog>
   </body>
 </html>
