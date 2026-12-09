@@ -12,6 +12,8 @@
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   margin: 0;
   background: var(--cream);
@@ -116,8 +118,32 @@ button {
 
 main {
   max-width: 1250px;
+  flex: 1;
   margin: auto;
   padding: 10px 24px 40px;
+}
+
+.site-footer {
+  padding: 24px 16px;
+  background: var(--green);
+  color: #fffaf0;
+  text-align: center;
+}
+
+.footer-brand {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.site-footer p {
+  margin: 8px 0 0;
+}
+
+.footer-copyright {
+  color: #e8d8b8;
+  font-size: 14px;
 }
 
 .page:not([hidden]) {
@@ -697,6 +723,11 @@ dialog h2 {
   font: 14px / 1.45 Arial, sans-serif;
 }
 
+.leaflet-popup-content {
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+}
+
 .capital-popup strong {
   display: block;
   margin: 0 0 8px;
@@ -706,6 +737,22 @@ dialog h2 {
 
 .capital-popup p {
   margin: 5px 0;
+}
+
+.capital-popup-section-title {
+  margin: 12px 0 6px;
+  padding-top: 9px;
+  border-top: 1px solid #e5dcc9;
+  color: var(--green);
+  font: 700 16px Georgia, serif;
+}
+
+.capital-popup-field b {
+  color: var(--green);
+}
+
+.capital-popup-overview {
+  color: #58635a;
 }
 
 .popup-diaspora {
