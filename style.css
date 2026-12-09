@@ -1091,6 +1091,15 @@ dialog h2 {
   margin: 5px 0;
 }
 
+.capital-popup-image {
+  display: block;
+  width: 100%;
+  max-height: 170px;
+  margin: 10px 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
 .capital-popup-section-title {
   margin: 12px 0 6px;
   padding-top: 9px;

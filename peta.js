@@ -503,6 +503,14 @@
     return formatPopulation(value);
   }
 
+  function provincePhotoPath(province) {
+    const slug = province
+      .toLocaleLowerCase('id')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    return 'assets/provinces/' + slug + '.jpeg';
+  }
+
   function dataCategory(level) {
     return level || 'unknown';
   }
@@ -598,6 +606,13 @@
         'Data konsentrasi perantau Minang: belum tersedia untuk kota ini.';
     }
     popup.append(diaspora);
+
+    const profileImage = document.createElement('img');
+    profileImage.className = 'capital-popup-image';
+    profileImage.src = provincePhotoPath(capital.province);
+    profileImage.alt = 'Foto daerah ' + capital.province;
+    profileImage.decoding = 'async';
+    popup.append(profileImage);
 
     const profileTitle = document.createElement('h3');
     profileTitle.className = 'capital-popup-section-title';
