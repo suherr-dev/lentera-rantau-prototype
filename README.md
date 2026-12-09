@@ -73,3 +73,7 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 2. Pastikan membuka proyek melalui Live Server, bukan `file://`.
 3. Cek koneksi ke `unpkg.com` dan `raw.githubusercontent.com`; keduanya diperlukan oleh konfigurasi awal.
 4. Jika sumber GeoJSON berubah atau tidak lagi menyediakan 38 fitur provinsi yang dikenali, pesan kesalahan akan muncul di atas peta. Periksa kembali alamat GeoJSON dan nama provinsinya di `script.js`.
+
+## Pemberitahuan singkat 
+
+1. Coba mengkoneksikan git dlu biar org ni bisa join
