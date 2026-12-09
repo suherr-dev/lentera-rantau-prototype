@@ -257,46 +257,49 @@ function closeModal() {
   }
 }
 
-modal.querySelector('.close').onclick = closeModal;
-modal.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeModal();
-});
-modal.addEventListener('click', (event) => {
-  if (event.target === modal) {
-    const rect = modal.getBoundingClientRect();
-    if (
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    ) {
-      closeModal();
-    }
-  }
-});
-modal.addEventListener('close', () => {
-  modalReturn = null;
-});
-
-reviews.slice(0, 3).forEach((review) => {
-  $('homeReviews').append(reviewCard(review));
-});
-$('allReviews').onclick = showAll;
-
-$('play').onclick = () => {
-  openModal('Video Lentera Rantau', (element) => {
-    const placeholder = document.createElement('div');
-    placeholder.className = 'placeholder video';
-    placeholder.innerHTML = '<span class="play">▶</span>';
-    element.append(placeholder);
-
-    const message = document.createElement('p');
-    message.className = 'center muted';
-    message.textContent = 'Video belum tersedia.';
-    element.append(message);
+if (modal) {
+  modal.querySelector('.close').onclick = closeModal;
+  modal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeModal();
   });
-};
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      const rect = modal.getBoundingClientRect();
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        closeModal();
+      }
+    }
+  });
+  modal.addEventListener('close', () => {
+    modalReturn = null;
+  });
+}
+
+if ($('homeReviews')) {
+  reviews.slice(0, 3).forEach((review) => {
+    $('homeReviews').append(reviewCard(review));
+  });
+  $('allReviews').onclick = showAll;
+  $('play').onclick = () => {
+    openModal('Video Lentera Rantau', (element) => {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'placeholder video';
+      placeholder.innerHTML = '<span class="play">▶</span>';
+      element.append(placeholder);
+
+      const message = document.createElement('p');
+      message.className = 'center muted';
+      message.textContent = 'Video belum tersedia.';
+      element.append(message);
+    });
+  };
+}
 
 function showDetail(name = 'Nama Daerah', province = 'Nama Provinsi', back = null) {
   openModal(
@@ -672,16 +675,18 @@ function renderLegend() {
   });
 }
 
-renderLegend();
-renderCapitals();
-$('capitalFilter').addEventListener('input', (event) => {
-  renderCapitals(event.target.value);
-});
-$('fitMap').onclick = () => {
-  if (leafletMap && mapBounds) {
-    leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
-  }
-};
+if (capitalGrid) {
+  renderLegend();
+  renderCapitals();
+  $('capitalFilter').addEventListener('input', (event) => {
+    renderCapitals(event.target.value);
+  });
+  $('fitMap').onclick = () => {
+    if (leafletMap && mapBounds) {
+      leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
+    }
+  };
+}
 
 function showSearch(initial = '') {
   openModal('Cari Ibu Kota Provinsi', (element) => {
@@ -714,9 +719,8 @@ function showSearch(initial = '') {
         const button = makeButton(
           '⌖ ' + capital.city + ' — ' + capital.province,
           () => {
-            location.hash = 'peta';
-            closeModal();
-            focusCapital(capital);
+            window.location.href =
+              'peta.html?capital=' + encodeURIComponent(capital.city);
           },
           'result',
         );
@@ -731,10 +735,9 @@ function showSearch(initial = '') {
   });
 }
 
-$('search').onclick = () => {
-  location.hash = 'peta';
-  showSearch();
-};
+if ($('search')) {
+  $('search').onclick = () => showSearch();
+}
 
 const groups = [
   [
@@ -753,55 +756,44 @@ const groups = [
   ],
 ];
 
-groups.forEach((group, groupIndex) => {
-  const heading = document.createElement('h3');
-  heading.className = 'group-title' + (groupIndex ? ' green-bg' : '');
-  heading.textContent = group[0];
+if ($('tipGroups')) {
+  groups.forEach((group, groupIndex) => {
+    const heading = document.createElement('h3');
+    heading.className = 'group-title' + (groupIndex ? ' green-bg' : '');
+    heading.textContent = group[0];
 
-  const grid = document.createElement('div');
-  grid.className = 'tip-grid';
-  group.slice(1).forEach((text, tipIndex) => {
-    const card = document.createElement('article');
-    card.className = 'tip-card';
-    card.innerHTML =
-      `<span class="number">${groupIndex * 4 + tipIndex + 1}</span>` +
-      '<div class="placeholder" aria-label="Tempat ilustrasi"></div><b></b>';
-    card.querySelector('b').textContent = text;
-    grid.append(card);
-  });
-
-  $('tipGroups').append(heading, grid);
-});
-
-$('formLink').onclick = () => {
-  if (FORM_URL) {
-    window.open(FORM_URL, '_blank', 'noopener,noreferrer');
-  } else {
-    openModal('Kuesioner', (element) => {
-      element.textContent = 'Link Google Form belum tersedia.';
+    const grid = document.createElement('div');
+    grid.className = 'tip-grid';
+    group.slice(1).forEach((text, tipIndex) => {
+      const card = document.createElement('article');
+      card.className = 'tip-card';
+      card.innerHTML =
+        `<span class="number">${groupIndex * 4 + tipIndex + 1}</span>` +
+        '<div class="placeholder" aria-label="Tempat ilustrasi"></div><b></b>';
+      card.querySelector('b').textContent = text;
+      grid.append(card);
     });
-  }
-};
 
-function route() {
-  const id = location.hash.slice(1);
-  const page = ['home', 'peta', 'tips', 'quiz'].includes(id) ? id : 'home';
-  document.querySelectorAll('.page').forEach((section) => {
-    section.hidden = section.id !== page;
+    $('tipGroups').append(heading, grid);
   });
-  document.querySelectorAll('nav a').forEach((link) => {
-    if (link.hash === '#' + page) {
-      link.setAttribute('aria-current', 'page');
-    } else {
-      link.removeAttribute('aria-current');
-    }
-  });
-
-  if (page === 'peta') {
-    requestAnimationFrame(initializeMap);
-  }
-  window.scrollTo(0, 0);
 }
 
-window.addEventListener('hashchange', route);
-route();
+if ($('formLink')) {
+  $('formLink').onclick = () => {
+    if (FORM_URL) {
+      window.open(FORM_URL, '_blank', 'noopener,noreferrer');
+    } else {
+      openModal('Kuesioner', (element) => {
+        element.textContent = 'Link Google Form belum tersedia.';
+      });
+    }
+  };
+}
+
+if ($('leafletMap')) {
+  const requestedCity = new URLSearchParams(window.location.search).get(
+    'capital',
+  );
+  pendingCapital = capitals.find((capital) => capital.city === requestedCity);
+  initializeMap();
+}

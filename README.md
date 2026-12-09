@@ -10,8 +10,9 @@ hai
 1. Buka folder proyek ini di VS Code.
 2. Pastikan komputer terhubung ke internet. Leaflet dan file GeoJSON dimuat dari CDN dan GitHub.
 3. Jika belum ada, pasang ekstensi **Live Server** dari panel Extensions.
-4. Klik kanan `index.html`, lalu pilih **Open with Live Server**.
-5. Pilih menu **PETA** untuk membuka peta.
+4. Klik kanan `index.html`, lalu pilih **Open with Live Server**. Halaman akan
+   mengarahkan ke `home.html`.
+5. Gunakan menu **PETA**, **TIPS**, dan **KUIS** untuk berpindah halaman.
 
 Tidak perlu memasang Node.js, npm, atau menjalankan server API. Hindari membuka `index.html` langsung dengan alamat `file://`; Live Server menyajikan berkas melalui HTTP sehingga browser dapat meminta GeoJSON dengan benar.
 
@@ -52,9 +53,14 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 
 ## Berkas utama
 
-- `index.html` — susunan halaman, pemuatan Leaflet, dan wadah peta.
+- `index.html` — mengarahkan ke halaman utama.
+- `home.html` — halaman utama dan review perantau.
+- `peta.html` — peta interaktif dan daftar ibu kota.
+- `tips.html` — tips sebelum dan selama merantau.
+- `kuis.html` — informasi kuesioner.
 - `style.css` — warna, tata letak, penanda, dan tampilan responsif.
-- `script.js` — daftar ibu kota, data penduduk, pemuatan GeoJSON, popup, pencarian, dan kontrol peta.
+- `script.js` — perilaku halaman, daftar ibu kota, data penduduk, pemuatan
+  GeoJSON, popup, pencarian, dan kontrol peta.
 
 ## Istilah teknis dengan bahasa sederhana
 

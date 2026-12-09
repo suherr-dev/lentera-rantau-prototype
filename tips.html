@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tips - Lentera Rantau</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Navigasi utama">
+        <a class="icon" href="home.html" aria-label="Home">⌂</a>
+        <a class="peta" href="peta.html">PETA</a>
+        <a class="tips" href="tips.html" aria-current="page">TIPS</a>
+        <a class="quiz" href="kuis.html">KUIS</a>
+        <button class="icon" id="search" aria-label="Cari daerah">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7"></circle>
+            <path d="m15 15 7 7"></path>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tips" class="page">
+        <h1 class="green">Tips Perantau</h1>
+        <div id="tipGroups"></div>
+      </section>
+    </main>
+
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <button class="close" aria-label="Tutup">×</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+    </dialog>
+  </body>
+</html>
