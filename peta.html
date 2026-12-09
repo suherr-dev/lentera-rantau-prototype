@@ -34,7 +34,7 @@
       </nav>
     </header>
 
-    <main>
+    <main class="map-page-main">
       <section id="peta" class="page">
         <div class="map-frame">
           <h2>Peta Ibu Kota Provinsi Indonesia</h2>
@@ -79,7 +79,12 @@
             placeholder="Cari ibu kota atau provinsi utama…"
             aria-label="Cari ibu kota atau provinsi utama"
           >
-          <div class="capital-grid" id="capitals"></div>
+          <div
+            class="capital-grid"
+            id="capitals"
+            role="group"
+            aria-label="Lima ibu kota provinsi pilihan"
+          ></div>
         </div>
       </section>
     </main>

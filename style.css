@@ -130,6 +130,11 @@ main {
   padding: 10px 24px 40px;
 }
 
+.map-page-main {
+  width: 100%;
+  min-width: 0;
+}
+
 .lr-footer {
   position: relative;
   isolation: isolate;
@@ -919,74 +924,127 @@ dialog h2 {
   box-shadow: 0 1px 5px #1d272c99;
 }
 
-.capital-item {
-  display: block;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fffdf8;
-  text-align: left;
-}
-
-.capital-item-select {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-align: left;
-}
-
-.capital-item-heading {
+.capital-grid {
   display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 8px;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #b78a3a #eee4d4;
+  -webkit-overflow-scrolling: touch;
 }
 
-.capital-item-identity {
-  display: grid;
-  gap: 3px;
+.capital-item {
+  display: flex;
+  min-width: 190px;
+  min-height: 218px;
+  flex: 1 0 calc((100% - 56px) / 5);
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  border: 1px solid #d5c7ab;
+  border-radius: 18px;
+  background: #fffaf0;
+  box-shadow: 0 6px 16px #2c30201c;
+  color: var(--ink);
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.capital-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px #2c30202b;
+  filter: none;
+}
+
+.capital-item-pill {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 24px;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.capital-item-pill.category-medium {
+  color: var(--ink);
+}
+
+.capital-item-icon--pin {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  fill: currentColor;
+}
+
+.capital-item-pin-center {
+  fill: #fffaf0;
 }
 
 .capital-item-city {
-  color: var(--green);
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.capital-item-province {
-  color: #777;
-  font-size: 12px;
-}
-
-.capital-item-stat,
-.capital-item-field {
-  display: block;
-  margin-top: 6px;
-  color: #5f665e;
-  font-size: 12px;
-  line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
-.capital-item-stat + .capital-item-stat {
-  padding-top: 6px;
+.capital-item-province {
+  margin: 8px 0 2px;
+  color: #67736a;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.capital-item-stat {
+  display: flex;
+  min-height: 61px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
   border-top: 1px solid #eee6d7;
+  color: #173c58;
 }
 
-.capital-item-section-title {
-  display: block;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px solid #e5dcc9;
-  color: var(--green);
-  font: 700 15px Georgia, serif;
+.capital-item-stat-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
 }
 
-.capital-item-field b {
-  color: var(--green);
+.capital-item-stat-label {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.capital-item-stat-value {
+  font-size: 16px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.capital-item-icon--people,
+.capital-item-icon--bag {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  fill: currentColor;
+}
+
+.capital-popup.capital-popup--modal {
+  min-width: 0;
+  max-width: none;
+}
+
+.capital-popup--modal .capital-popup-field {
+  line-height: 1.6;
 }
 
 .capital-popup {
@@ -1055,13 +1113,6 @@ dialog h2 {
   margin-bottom: 12px;
 }
 
-.capital-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  padding: 2px;
-}
-
 @keyframes appear {
   from {
     transform: translateY(12px) scale(0.98);
@@ -1083,9 +1134,6 @@ dialog h2 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .capital-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 540px) {
@@ -1277,21 +1325,20 @@ dialog h2 {
   }
 
   .capital-grid {
-    gap: 7px;
+    gap: 10px;
   }
 
   .capital-item {
-    min-width: 0;
-    padding: 9px;
+    min-width: 190px;
+    flex-basis: 190px;
+    padding: 11px;
   }
 
   .capital-item-city {
-    font-size: 13px;
-    overflow-wrap: anywhere;
+    font-size: 15px;
   }
 
   .capital-item-province {
-    font-size: 11px;
     overflow-wrap: anywhere;
   }
 
@@ -1388,9 +1435,6 @@ dialog h2 {
     overflow-wrap: anywhere;
   }
 
-  .capital-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 420px) {
@@ -1426,9 +1470,6 @@ dialog h2 {
     padding-left: 10px;
   }
 
-  .capital-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (hover: none) and (pointer: coarse) {
