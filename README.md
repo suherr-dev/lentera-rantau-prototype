@@ -49,7 +49,7 @@ Untuk Papua dan provinsi hasil pemekaran di wilayah Papua, file sumber tidak mer
 - Leaflet.js 1.9.4: dimuat dari `unpkg.com`.
 - Angka penduduk dan data kategori perantau: lembar kerja yang dilampirkan pengguna.
 
-Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplikasi harus berjalan tanpa internet, unduh GeoJSON tersebut ke folder lokal proyek, simpan misalnya sebagai `data/provinsi-indonesia.geojson`, lalu ubah `GEOJSON_URL` di `script.js` ke lokasi berkas itu. Untuk penggunaan offline sepenuhnya, unduh juga berkas CSS dan JavaScript Leaflet 1.9.4, simpan di proyek, dan ubah tautan CDN di `index.html`.
+Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplikasi harus berjalan tanpa internet, unduh GeoJSON tersebut ke folder lokal proyek, simpan misalnya sebagai `data/provinsi-indonesia.geojson`, lalu ubah `geojsonUrl` di `peta.js` ke lokasi berkas itu. Untuk penggunaan offline sepenuhnya, unduh juga berkas CSS dan JavaScript Leaflet 1.9.4, simpan di proyek, dan ubah tautan CDN di `peta.html`.
 
 ## Berkas utama
 
@@ -58,9 +58,10 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 - `peta.html` — peta interaktif dan daftar ibu kota.
 - `tips.html` — tips sebelum dan selama merantau.
 - `kuis.html` — informasi kuesioner.
+- `home.js`, `peta.js`, `tips.js`, dan `kuis.js` — JavaScript untuk halaman
+  masing-masing.
+- `shared.js` — fitur bersama seperti dialog dan navigasi pencarian.
 - `style.css` — warna, tata letak, penanda, dan tampilan responsif.
-- `script.js` — perilaku halaman, daftar ibu kota, data penduduk, pemuatan
-  GeoJSON, popup, pencarian, dan kontrol peta.
 
 ## Istilah teknis dengan bahasa sederhana
 
@@ -78,7 +79,7 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 1. Pastikan internet aktif, lalu muat ulang halaman.
 2. Pastikan membuka proyek melalui Live Server, bukan `file://`.
 3. Cek koneksi ke `unpkg.com` dan `raw.githubusercontent.com`; keduanya diperlukan oleh konfigurasi awal.
-4. Jika sumber GeoJSON berubah atau tidak lagi menyediakan 38 fitur provinsi yang dikenali, pesan kesalahan akan muncul di atas peta. Periksa kembali alamat GeoJSON dan nama provinsinya di `script.js`.
+4. Jika sumber GeoJSON berubah atau tidak lagi menyediakan 38 fitur provinsi yang dikenali, pesan kesalahan akan muncul di atas peta. Periksa kembali alamat GeoJSON dan nama provinsinya di `peta.js`.
 
 ## Pemberitahuan singkat 
 
