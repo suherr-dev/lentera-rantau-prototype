@@ -48,6 +48,8 @@ Untuk Papua dan provinsi hasil pemekaran di wilayah Papua, file sumber tidak mer
 - Batas provinsi: [GeoJSON provinsi Indonesia](https://github.com/dmxsan/indonesia-admin-boundaries/blob/v2026.06/processed-data/simplified/02-provinces/indonesia_provinces.geojson), diturunkan dari data Badan Informasi Geospasial (BIG), Edisi 2026 Semester I. GeoJSON disederhanakan untuk mempercepat pemuatan peta web. Atribusi BIG ditampilkan pada peta; batas indikatif bukan acuan hukum.
 - Leaflet.js 1.9.4: dimuat dari `unpkg.com`.
 - Angka penduduk dan data kategori perantau: lembar kerja yang dilampirkan pengguna.
+- Profil gambaran daerah, suku/adat, pakaian, makanan, dan wisata tiap provinsi:
+  dokumen `Profil_38_Provinsi (bahan info di peta).docx` yang dilampirkan pengguna.
 
 Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplikasi harus berjalan tanpa internet, unduh GeoJSON tersebut ke folder lokal proyek, simpan misalnya sebagai `data/provinsi-indonesia.geojson`, lalu ubah `geojsonUrl` di `peta.js` ke lokasi berkas itu. Untuk penggunaan offline sepenuhnya, unduh juga berkas CSS dan JavaScript Leaflet 1.9.4, simpan di proyek, dan ubah tautan CDN di `peta.html`.
 
@@ -55,13 +57,13 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 
 - `index.html` — mengarahkan ke halaman utama.
 - `home.html` — halaman utama dan review perantau.
-- `peta.html` — peta interaktif dan daftar ibu kota.
+- `peta.html` — peta interaktif, daftar ibu kota, dan popup profil daerah.
 - `tips.html` — tips sebelum dan selama merantau.
 - `kuis.html` — informasi kuesioner.
 - `home.js`, `peta.js`, `tips.js`, dan `kuis.js` — JavaScript untuk halaman
   masing-masing.
 - `shared.js` — fitur bersama seperti dialog dan navigasi pencarian.
-- `style.css` — warna, tata letak, penanda, dan tampilan responsif.
+- `style.css` — warna, tata letak, penanda, footer, dan tampilan responsif.
 
 ## Istilah teknis dengan bahasa sederhana
 
