@@ -573,13 +573,26 @@
       return;
     }
 
+    document.querySelector('.map-frame').scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+      block: 'start',
+    });
+
     const marker = capitalMarkers.get(capital.city);
-    leafletMap.setView(
-      marker.getLatLng(),
-      Math.max(leafletMap.getZoom(), 7),
-      { animate: true },
-    );
-    marker.openPopup();
+    const target = marker.getLatLng();
+    const zoom = Math.max(leafletMap.getZoom(), 7);
+    if (
+      leafletMap.getCenter().equals(target) &&
+      leafletMap.getZoom() === zoom
+    ) {
+      marker.openPopup();
+      return;
+    }
+
+    leafletMap.once('moveend', () => marker.openPopup());
+    leafletMap.setView(target, zoom, { animate: true });
   }
 
   async function initializeMap() {
