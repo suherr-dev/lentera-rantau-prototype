@@ -84,3 +84,4 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 ## Pemberitahuan singkat 
 
 1. Coba mengkoneksikan git dlu biar org ni bisa join
+2. virly mencoba nambahin readme
