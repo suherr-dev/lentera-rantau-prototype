@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merantau – Video Animasi</title>
+<meta name="claude:search" content="Video animasi pendek berbahasa Indonesia tentang persiapan merantau dari kampung Minang ke kota. Ada rumah gadang, packing koper, pamitan ke Amak, perjalanan bus, dan malam pertama di kos. Dilengkapi voice over cowok ala konten kreator dan sound effect. Mirip video explainer Instagram.">
+<style>
+:root{--bg:#f1ece1;--fg:#2a2a2a;--mut:#6a6358;--ac:#2f6f7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191b;--fg:#ece6da;--mut:#a39c8f;--ac:#5fb0bb;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191b;--fg:#ece6da;--mut:#a39c8f;--ac:#5fb0bb;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px;min-height:100vh}
+h1{font-size:clamp(1.1rem,3vw,1.5rem);margin:4px 0 12px}
+.stage{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222;container-type:inline-size}
+.s{position:absolute;inset:0;opacity:0;transition:opacity .6s}.s.on{opacity:1}
+.s svg{position:absolute;inset:0;width:100%;height:100%}
+.paused *{animation-play-state:paused!important}
+.cap{position:absolute;left:4cqw;right:4cqw;bottom:4cqw;text-align:center;color:#fff;font-weight:800;font-size:3.3cqw;line-height:1.25;text-shadow:0 .2cqw 0 #000,0 0 1cqw rgba(0,0,0,.8);z-index:5;pointer-events:none}
+.cap span{display:inline-block;background:rgba(0,0,0,.35);padding:.5cqw 1.6cqw;border-radius:1.2cqw;animation:cp .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cp{from{transform:scale(.8) translateY(1cqw);opacity:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ttl{position:absolute;top:6cqw;left:0;right:0;text-align:center;color:#fff7e6;opacity:0;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.ttl b{display:block;font-size:8cqw;font-weight:900}.ttl span{font-size:2.6cqw}
+.on .ttl{animation:fade 1s .8s forwards}.on .ttl b{animation:ls 2s .8s ease-out both}
+@keyframes ls{from{letter-spacing:3cqw}to{letter-spacing:.6cqw}}
+.chk{position:absolute;left:44%;top:46%;width:56cqw;transform:translate(-50%,-50%) rotate(-1.2deg);background:#fbf6ea;color:#2a2a2a;padding:3cqw 4cqw;border-radius:.8cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.25)}
+.chk h3{margin:0 0 1.2cqw;font-size:3.2cqw;border-bottom:.2cqw solid #d6cbb2;padding-bottom:1cqw}
+.row{display:flex;align-items:center;gap:1.8cqw;font-size:2.6cqw;margin:.9cqw 0;opacity:0}
+.on .row{animation:fade .4s var(--d) forwards}
+.row svg{position:static;width:3cqw;height:3cqw;flex:none}
+.row path{stroke-dasharray:26;stroke-dashoffset:26}
+.on .row path{animation:draw .4s calc(var(--d) + .3s) forwards}
+.on .row svg{animation:pop .4s calc(var(--d) + .5s) both}
+@keyframes pop{50%{transform:scale(1.35)}}
+.bub{position:absolute;top:7cqw;font-size:2.5cqw;font-weight:600;padding:1.3cqw 2cqw;border-radius:2cqw;max-width:34cqw;color:#222;opacity:0;transform-origin:bottom}
+.b1{left:10cqw;background:#d9f0ff}.b2{right:8cqw;background:#fbe3a6}
+.on .bub{animation:bp .5s var(--d) cubic-bezier(.3,1.7,.5,1) forwards}
+@keyframes bp{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.endt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#ece6da;padding:0 8cqw 6cqw;opacity:0}
+.endt p{margin:0;font-size:4.2cqw;line-height:1.35;font-weight:700}.endt small{margin-top:1.6cqw;font-size:2.4cqw;color:#e0b87a}
+.on .endt{animation:fade 1.2s 1s forwards}
+.s.on>svg{animation:kb 20s linear forwards}
+@keyframes kb{to{transform:scale(1.06)}}
+/* karakter */
+.bob{animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px) scale(1.012,.988)}}
+.bob.w{animation:bw .3s ease-in-out infinite alternate}
+@keyframes bw{to{transform:translateY(-6px)}}
+.hd{transform-origin:0 -100px;animation:hb 2.4s ease-in-out infinite alternate}
+@keyframes hb{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.bl{transform-box:fill-box;transform-origin:center;animation:blk 4s infinite}
+@keyframes blk{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.lg.l{transform-origin:-11px -52px}.lg.r{transform-origin:11px -52px}.ar.l{transform-origin:-26px -95px}.ar.r{transform-origin:26px -95px}
+.lg.l,.ar.r{animation:sw .3s ease-in-out infinite alternate}.lg.r,.ar.l{animation:sw .3s ease-in-out infinite alternate-reverse}
+@keyframes sw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.wave{transform-origin:26px -95px;animation:wv .45s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-155deg)}to{transform:rotate(-115deg)}}
+.tear{opacity:0}.on .tear{animation:tr 2s 1.5s infinite}
+@keyframes tr{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(16px)}}
+/* adegan */
+.sun{animation:none}.on .sun{animation:sunr 10s ease-out forwards}
+@keyframes sunr{to{transform:translateY(-150px)}}
+.bird{fill:none;stroke:#3b3f4a;stroke-width:2.5;animation:bf 9s linear infinite}
+@keyframes bf{0%{transform:translate(-60px,0)}50%{transform:translate(480px,-16px)}100%{transform:translate(1020px,0)}}
+.drop{opacity:0}.on .drop{animation:dr .7s var(--d) cubic-bezier(.3,.1,.5,1) both}
+@keyframes dr{from{transform:translateY(-260px);opacity:0}15%{opacity:1}70%{transform:translateY(8px);opacity:1}to{transform:none;opacity:1}}
+.lidup{opacity:1}.on .lidup{animation:fo .3s 10.6s forwards}
+@keyframes fo{to{opacity:0}}
+.lidc{opacity:0}.on .lidc{animation:lc .4s 11s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes lc{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.bow2{animation:none}.on .bow2{animation:bw2 3s 6s ease-in-out forwards}
+@keyframes bw2{0%,25%{transform:none}45%,65%{transform:rotate(9deg)}85%,100%{transform:none}}
+.give{animation:none}.on .give{animation:gv 1.4s 14.4s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes gv{to{transform:translateX(-112px)}}
+.walk{animation:none}.on .walk{animation:wk 12s linear forwards}
+@keyframes wk{from{transform:translateX(-140px)}to{transform:translateX(1080px)}}
+.pan1{animation:pan 16s linear infinite}.pan2{animation:pan 7s linear infinite}.pan3{animation:pan 3.2s linear infinite}
+@keyframes pan{to{transform:translateX(-960px)}}
+.cl{animation:cl 24s linear infinite}
+@keyframes cl{from{transform:translateX(1000px)}to{transform:translateX(-300px)}}
+.dash{stroke-dasharray:40 40;animation:ds .5s linear infinite}
+@keyframes ds{to{stroke-dashoffset:-80}}
+.bus{animation:bump .4s ease-in-out infinite alternate}
+@keyframes bump{to{transform:translateY(-3px)}}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(-360deg)}}
+.pf{transform-box:fill-box;transform-origin:center;animation:pf 1.2s ease-out infinite}
+@keyframes pf{from{transform:translate(0,0) scale(.5);opacity:.7}to{transform:translate(-80px,-24px) scale(2.2);opacity:0}}
+.tw{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.55}to{opacity:1}}
+.glow{animation:tw 1.2s ease-in-out infinite alternate}
+.route{stroke-dasharray:900;stroke-dashoffset:900}.on .route{animation:draw 4s .5s ease-in-out forwards}
+/* kontrol */
+.go{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;background:linear-gradient(#2b2f63,#d98a62);color:#fff;text-align:center}
+.go b{font-size:7cqw;letter-spacing:.5cqw}.go span{font-size:2.4cqw}.go button{font-size:2.8cqw;padding:1.2cqw 3.5cqw;border-radius:5cqw}
+.ctl{width:100%;max-width:960px;display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font:inherit;font-size:.9rem;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.bar{flex:1;min-width:120px;height:5px;background:var(--mut);border-radius:3px;overflow:hidden;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ac)}
+.hint{color:var(--mut);font-size:.85rem;max-width:960px;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Merantau: sebelum berangkat</h1>
+<div class="stage" id="stage" aria-label="Video animasi tentang persiapan merantau"></div>
+<div class="ctl"><button id="pp">Jeda</button><button id="rp">Ulangi</button><button id="mt">Suara: nyala</button><div class="bar"><i id="pg"></i></div></div>
+<p class="hint">Sekitar 2 menit, dengan narasi dan efek suara. Naikkan volume. Suara narasi memakai suara bahasa Indonesia bawaan browser (paling bagus di Chrome atau Edge), jadi jenis suaranya bisa beda di tiap perangkat.</p>
+<script>
+(function(){
+var K='#d9a273';
+/* ---------- karakter simetris ---------- */
+function C(o){
+ var w=o.w?' w':'',ey=o.f?-114:-116,s='<g class="bob'+w+'">';
+ if(o.p)s+='<rect x="-27" y="-100" width="54" height="48" rx="12" fill="'+o.p+'"/><rect x="-27" y="-72" width="54" height="5" fill="rgba(0,0,0,.2)"/>';
+ [-1,1].forEach(function(d){s+='<g class="'+(o.w?'lg '+(d<0?'l':'r'):'')+'"><rect x="'+(d<0?-18:4)+'" y="-52" width="14" height="52" rx="6" fill="#2b2f3a"/><rect x="'+(d<0?-21:3)+'" y="-7" width="18" height="8" rx="4" fill="#1d1d1d"/></g>'});
+ s+='<rect x="-21" y="-100" width="42" height="54" rx="13" fill="'+o.s+'"/>';
+ if(o.f)s+='<path d="M-22 -60L-29 -12H29L22 -60z" fill="#7a2e3a"/><rect x="-29" y="-16" width="58" height="4" fill="#e0b04a"/>';
+ if(o.p)s+='<rect x="-15" y="-98" width="6" height="38" rx="3" fill="rgba(0,0,0,.28)"/><rect x="9" y="-98" width="6" height="38" rx="3" fill="rgba(0,0,0,.28)"/>';
+ [-1,1].forEach(function(d){var c=d<0?'l':'r';s+='<g class="'+(o.v&&d>0?'wave':o.w?'ar '+c:'')+'"><rect x="'+(d<0?-31:22)+'" y="-97" width="9" height="40" rx="4.5" fill="'+o.s+'"/><circle cx="'+d*26.5+'" cy="-55" r="5.5" fill="'+K+'"/></g>'});
+ s+='<g class="hd">'+(o.f?'<path d="M-23 -112a23 23 0 0 1 46 0v14q-23 14 -46 0z" fill="#8a5a6b"/><circle cy="-114" r="16" fill="'+K+'"/>':'<circle cy="-117" r="19" fill="'+K+'"/><path d="M-19 -118a19 19 0 0 1 38 0q-10 -9 -19 -5q-9 -4 -19 5z" fill="#1f1a17"/>')
+ +'<g class="bl"><circle cx="-6" cy="'+ey+'" r="2.2" fill="#1f1a17"/><circle cx="6" cy="'+ey+'" r="2.2" fill="#1f1a17"/></g><path d="M-9 '+(ey-7)+'l6 -1M3 '+(ey-8)+'l6 1" stroke="#3a2418" stroke-width="1.3" stroke-linecap="round"/><circle cx="-11" cy="'+(ey+6)+'" r="3" fill="#e08a7a" opacity=".4"/><circle cx="11" cy="'+(ey+6)+'" r="3" fill="#e08a7a" opacity=".4"/>'
+ +'<path d="'+(o.sad?'M-4 '+(ey+11)+'q4 -4 8 0':'M-5 '+(ey+7)+'q5 5 10 0')+'" fill="none" stroke="#3a2418" stroke-width="1.5" stroke-linecap="round"/>'
+ +(o.sad?'<circle class="tear" cx="-9" cy="'+(ey+3)+'" r="1.8" fill="#8fc5e8"/><circle class="tear" style="animation-delay:2.4s" cx="9" cy="'+(ey+3)+'" r="1.8" fill="#8fc5e8"/>':'')+'</g></g>';
+ return s}
+function G(x,y,z,i){return '<g transform="translate('+x+' '+y+') scale('+z+')">'+i+'</g>'}
+/* ---------- rumah gadang simetris ---------- */
+function H(){
+ var h='<rect x="50" y="-60" width="10" height="60" fill="#5a3a28"/><rect x="108" y="-60" width="10" height="60" fill="#5a3a28"/>'
+ +'<path d="M0 -60H125L140 -172H0z" fill="#8f5f3f"/><path d="M40 -60V-168M80 -60V-168M118 -60L131 -168" stroke="#7a4e32" stroke-width="3"/>'
+ +'<rect x="0" y="-182" width="140" height="12" fill="#c9a24a"/><rect x="62" y="-148" width="34" height="36" rx="4" fill="#f4d79a" stroke="#4a2e22" stroke-width="3"/><path d="M79 -148V-112M62 -130H96" stroke="#4a2e22" stroke-width="2"/>'
+ +'<path d="M0 -176H152Q170 -204 164 -280Q132 -228 106 -218Q100 -250 88 -262Q76 -226 52 -216Q28 -212 0 -212Z" fill="#3a2418"/><path d="M152 -176Q170 -204 164 -280M106 -218Q100 -250 88 -262" fill="none" stroke="#6b4630" stroke-width="2"/>';
+ return '<g>'+h+'<g transform="scale(-1 1)">'+h+'</g><rect x="-5" y="-60" width="10" height="60" fill="#5a3a28"/><path d="M-36 0L-24 -60H24L36 0z" fill="#b99466"/><path d="M-30 -20H30M-27 -40H27" stroke="#8c6a47" stroke-width="3"/><rect x="-23" y="-152" width="46" height="94" rx="5" fill="#2f1d14" stroke="#c9a24a" stroke-width="3"/></g>'}
+function pohon(x){return '<rect x="'+(x-5)+'" y="380" width="10" height="90" fill="#5a3d28"/><circle cx="'+x+'" cy="365" r="38" fill="#2f6b45"/>'}
+function V(b){return '<svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">'+b+'</svg>'}
+function sh(x,y,r){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="9" fill="rgba(0,0,0,.18)"/>'}
+function L(a,b,d,n){var r=[];for(var t=a;t<b;t+=d)r.push([t,n]);return r}
+function wave(y,a,w,c){var d='M0 540V'+y;for(var i=0;i<1920/w;i++)d+='q'+w/2+' '+(-2*a)+' '+w+' 0';return '<path d="'+d+'V540z" fill="'+c+'"/>'}
+var SC=[];
+/* 1 pembuka */
+SC.push({d:14,h:V('<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fb5"/><stop offset=".7" stop-color="#f1c58b"/></linearGradient></defs><rect width="960" height="540" fill="url(#g1)"/><circle class="sun" cx="480" cy="440" r="50" fill="#fbe3a6"/><g transform="translate(0 130)"><path class="bird" d="M0 0q8-9 16 0q8-9 16 0"/></g><g transform="translate(0 180)"><path class="bird" style="animation-delay:-4s" d="M0 0q6-7 12 0q6-7 12 0"/></g><path d="M0 420q240-70 480-20t480-10V540H0z" fill="#7d9a7c"/><rect y="440" width="960" height="100" fill="#55704f"/>'+pohon(130)+pohon(830)+sh(480,472,190)+G(480,470,1.1,H())+sh(715,478,36)+G(715,480,.85,C({s:'#2f6f7a',p:'#c0813a',v:1})))+'<div class="ttl"><b>MERANTAU</b><span>Pagi terakhir di kampung</span></div>',
+ v:[[1.2,'Halo guys! Pernah nggak sih, kalian ngerasain pagi terakhir sebelum merantau?'],[6.8,'Nah, ini Uda Rian. Besok dia berangkat ke kota, dan hari ini, semuanya harus siap!']],
+ f:[[0,'whoosh'],[.6,'bird'],[3,'bird'],[5.5,'bird'],[.9,'pop'],[10,'bird']]});
+/* 2 packing */
+SC.push({d:17,h:V('<rect width="960" height="540" fill="#e6dac1"/><rect x="90" y="90" width="150" height="180" fill="#bcd8e2" stroke="#9a7f5c" stroke-width="8"/><path d="M165 90v180M90 180h150" stroke="#9a7f5c" stroke-width="5"/><rect y="440" width="960" height="100" fill="#b98f66"/>'
+ +sh(555,468,110)+'<g class="lidup"><rect x="476" y="322" width="158" height="96" rx="8" fill="#245760"/><rect x="484" y="330" width="142" height="80" rx="5" fill="#1b4a52"/></g><rect x="478" y="408" width="154" height="10" fill="#12353b"/>'
+ +'<g class="drop" style="--d:6.3s"><rect x="486" y="398" width="64" height="20" rx="3" fill="#e0b04a"/></g><g class="drop" style="--d:7.3s"><rect x="560" y="392" width="34" height="26" rx="2" fill="#8a3b3b"/><rect x="565" y="398" width="24" height="3" fill="#f2e8d5"/></g><g class="drop" style="--d:8.3s"><rect x="604" y="400" width="18" height="18" rx="4" fill="#d9d9d9"/></g><g class="drop" style="--d:9.3s"><rect x="500" y="384" width="44" height="14" rx="7" fill="#7d9a7c"/></g>'
+ +'<rect x="470" y="418" width="170" height="48" rx="8" fill="#2f6f7a"/><g class="lidc"><rect x="470" y="388" width="170" height="38" rx="8" fill="#245760"/><rect x="535" y="378" width="40" height="10" rx="5" fill="none" stroke="#1a3f46" stroke-width="4"/></g>'
+ +sh(230,478,60)+G(230,475,1.5,C({s:'#c0813a',v:1}))),
+ v:[[.5,'Langkah pertama, packing!'],[2.4,'Tapi inget ya bro, bawa secukupnya aja.'],[6,'Baju, buku, charger, topi... masuk semua!'],[11.2,'Jangan sampai kopernya kayak mau pindahan rumah, ya kan?']],
+ f:[[.4,'whoosh'],[6.3,'pop'],[7,'thud'],[7.3,'pop'],[8,'thud'],[8.3,'pop'],[9,'thud'],[9.3,'pop'],[10,'thud'],[10.9,'zip'],[11.5,'ding']]});
+/* 3 daftar */
+var it=['KTP, ijazah, dan berkas penting','Uang saku dan tabungan darurat','Tiket bus dan alamat kos','Obat, vitamin, dan jaket tebal','Nomor keluarga yang bisa dihubungi','Rendang bekal dari Amak'],rows='',f3=[];
+it.forEach(function(t,i){var d=.6+i*1.5;f3.push([d+.5,'check']);rows+='<div class="row" style="--d:'+d.toFixed(1)+'s"><svg viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="none" stroke="#2a2a2a" stroke-width="2"/><path d="M6 12.5l4 4 8-9" fill="none" stroke="#1d7a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'+t+'</div>'});
+f3.push([12.8,'ding']);
+SC.push({d:16,h:V('<rect width="960" height="540" fill="#cdbd9b"/><rect y="440" width="960" height="100" fill="#b6a37e"/>'+sh(880,488,42)+G(880,485,1.3,C({s:'#c0813a',v:1})))+'<div class="chk"><h3>Yang harus dibawa</h3>'+rows+'</div>',
+ v:[[.3,'Terus, cek lagi daftar bawaan. KTP, ijazah, sama uang saku dulu.'],[5.3,'Tiket bus, obat, vitamin, nomor keluarga...'],[9,'Dan yang paling penting, rendang dari Amak!'],[12.6,'Centang semua, biar nggak ada yang ketinggalan.']],f:[[0,'whoosh']].concat(f3)});
+/* 4 pamitan */
+SC.push({d:19,h:V('<defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b98a"/><stop offset="1" stop-color="#f6dcb0"/></linearGradient></defs><rect width="960" height="540" fill="url(#g4)"/><rect y="440" width="960" height="100" fill="#8aa07e"/>'+pohon(90)+sh(730,472,190)+G(730,470,1,H())
+ +sh(230,474,40)+G(230,470,1,'<g class="bow2">'+C({s:'#2f6f7a',p:'#c0813a'})+'</g>')+sh(400,474,40)+G(400,470,1,C({s:'#b8566b',f:1,sad:1}))
+ +'<g class="give"><rect x="357" y="396" width="34" height="22" rx="3" fill="#8a3b3b"/><rect x="357" y="404" width="34" height="3" fill="#f2e8d5"/></g>'),
+ v:[[.5,'Nah, ini bagian yang paling bikin baper. Pamitan sama Amak.'],[6,'“Pamit dulu, Mak. Doakan Uda di rantau.”'],[10.5,'Amak cuma bisa senyum, sambil nahan air mata.'],[14.2,'Dan Amak titip bekal... rendang andalan, biar Uda nggak kelaparan.']],
+ f:[[0,'whoosh'],[6.4,'whoosh'],[9,'chime'],[15.6,'pop']]});
+/* 5 perjalanan */
+var tr='',q,st='';for(q=0;q<8;q++)tr+='<rect x="'+(q*240+60)+'" y="372" width="10" height="50" fill="#5a3d28"/><circle cx="'+(q*240+65)+'" cy="360" r="30" fill="#2f6b45"/>';
+var win='';for(q=0;q<5;q++)win+='<rect x="'+(24+q*62)+'" y="24" width="50" height="46" rx="6" fill="#cfe6ee"/>';
+function wl(x){return '<g transform="translate('+x+' 150)"><circle r="28" fill="#1d1f22"/><circle class="wh" r="13" fill="#8a8f96"/><path class="wh" d="M-13 0h26M0-13v26" stroke="#444" stroke-width="3"/></g>'}
+SC.push({d:15,h:V('<rect width="960" height="540" fill="#a9d3e4"/><circle cx="760" cy="110" r="38" fill="#fbe3a6"/><g class="cl"><ellipse cx="0" cy="90" rx="60" ry="16" fill="#fff" opacity=".8"/></g><g class="pan1">'+wave(330,50,480,'#8fb88e')+'</g><g class="pan2">'+wave(390,36,480,'#5f9a6c')+'</g><g class="pan3">'+tr+'</g><rect y="420" width="960" height="120" fill="#3b3f45"/><line x1="0" y1="485" x2="960" y2="485" stroke="#e8e0cc" stroke-width="5" class="dash"/>'
+ +'<circle class="pf" cx="262" cy="425" r="10" fill="#d8d2c4"/><circle class="pf" style="animation-delay:-.6s" cx="262" cy="425" r="10" fill="#d8d2c4"/><g transform="translate(270 270)"><g class="bus"><rect width="420" height="150" rx="18" fill="#d6a23f"/><rect y="98" width="420" height="18" fill="#2f6f7a"/>'+win+'<rect x="340" y="22" width="64" height="62" rx="8" fill="#cfe6ee"/><circle cx="111" cy="50" r="11" fill="#35566a"/><path d="M95 70q16-22 32 0z" fill="#35566a"/><circle cx="410" cy="120" r="7" fill="#fff3b0"/>'+wl(90)+wl(330)+'</g></g>'),
+ v:[[.8,'Perjalanan pun dimulai. Bus melaju, dan kampung makin jauh di belakang.'],[7.8,'Jujur, di titik ini rasanya campur aduk. Excited, tapi juga takut.']],
+ f:[[0,'whoosh'],[5,'honk']].concat(L(0,14,.22,'rum'))});
+/* 6 kota */
+var b='',i,h,x=0;
+for(q=0;q<16;q++)st+='<circle class="tw" style="animation-delay:-'+(q*.43).toFixed(1)+'s" cx="'+((q*131)%940+10)+'" cy="'+(20+(q*47)%150)+'" r="1.8" fill="#fff"/>';
+for(i=0;i<15;i++){h=130+((i*53)%170);b+='<rect x="'+x+'" y="'+(430-h)+'" width="62" height="'+h+'" fill="#1e2145"/><rect class="tw" style="animation-delay:-'+(i*.7).toFixed(1)+'s" x="'+x+'" y="'+(430-h)+'" width="62" height="'+h+'" fill="url(#w)"/>';x+=64}
+SC.push({d:14,h:V('<defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f63"/><stop offset="1" stop-color="#d98a62"/></linearGradient><pattern id="w" width="16" height="22" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="7" height="9" fill="#ffd88a"/></pattern></defs><rect width="960" height="540" fill="url(#g6)"/>'+st+b+'<rect y="430" width="960" height="110" fill="#14142b"/><g class="walk"><g transform="translate(0 505) scale(1.1)">'+C({s:'#c0813a',p:'#2f6f7a',w:1})+'<g transform="translate(58 0)"><rect x="-14" y="-44" width="28" height="40" rx="5" fill="#8a3b3b"/><rect x="-5" y="-62" width="3" height="20" fill="#555"/><rect x="-7" y="-64" width="14" height="4" rx="2" fill="#333"/><circle cx="-8" cy="-2" r="3.5" fill="#222"/><circle cx="8" cy="-2" r="3.5" fill="#222"/></g></g></g>'),
+ v:[[.8,'Akhirnya sampai di kota! Kontrakan baru, lingkungan baru, semuanya mulai dari nol.'],[8.2,'Tapi tenang. Semua perantau pernah ada di posisi ini.']],
+ f:[[0,'whoosh'],[.8,'ding']].concat(L(1,13,.36,'step'))});
+/* 7 kos malam */
+SC.push({d:15,h:V('<rect width="960" height="540" fill="#2c3550"/><rect y="440" width="960" height="100" fill="#3d3a44"/><rect x="90" y="130" width="170" height="200" rx="6" fill="#0f1730" stroke="#8d8a9a" stroke-width="8"/><circle cx="200" cy="200" r="26" fill="#fbe3a6"/><circle class="tw" cx="130" cy="170" r="2" fill="#fff"/><circle class="tw" cx="150" cy="260" r="2" fill="#fff"/><path d="M175 130v200M90 230h170" stroke="#8d8a9a" stroke-width="5"/>'
+ +'<rect x="690" y="360" width="200" height="90" rx="8" fill="#6b5a7a"/><rect x="690" y="330" width="60" height="40" rx="12" fill="#e6dac1"/><rect x="680" y="350" width="12" height="100" fill="#4a3d56"/><rect x="450" y="410" width="110" height="10" fill="#8c6a47"/><rect x="460" y="420" width="8" height="40" fill="#8c6a47"/><rect x="542" y="420" width="8" height="40" fill="#8c6a47"/><rect x="480" y="392" width="34" height="18" rx="3" fill="#8a3b3b"/>'
+ +'<circle class="glow" cx="480" cy="300" r="140" fill="#9bd5ff" opacity=".12"/>'+sh(340,474,50)+G(340,470,1.5,C({s:'#c0813a',sad:1})+'<rect x="-9" y="-86" width="18" height="28" rx="3" fill="#10212f"/><rect x="-7" y="-83" width="14" height="22" rx="2" fill="#9bd5ff"/><circle cx="-9" cy="-60" r="5" fill="'+K+'"/><circle cx="9" cy="-60" r="5" fill="'+K+'"/>'))+'<div class="bub b1" style="--d:4.4s">Mak, Uda sudah sampai dengan selamat.</div><div class="bub b2" style="--d:8.4s">Makan yang cukup ya, Nak. Amak doakan dari kampung.</div>',
+ v:[[.6,'Malam pertama di kos. Uda telepon Amak.'],[4.2,'Kabar pertama: Uda sudah sampai dengan selamat.'],[8.2,'Amak cuma bilang: makan yang cukup ya, Nak.'],[11.6,'Nggak kerasa, mata langsung berkaca-kaca.']],
+ f:[[0,'whoosh'],[.9,'ring'],[2,'ring'],[4.4,'pop'],[8.4,'pop'],[12,'chime']]});
+/* 8 penutup */
+SC.push({d:13,h:V('<rect width="960" height="540" fill="#17191b"/><path class="route" d="M140 400C300 320 400 470 560 380S760 330 830 300" fill="none" stroke="#e0b87a" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="400" r="7" fill="#e0b87a"/><circle cx="830" cy="300" r="7" fill="#e0b87a"/>')+'<div class="endt"><p>Merantau bukan meninggalkan.<br>Merantau adalah pulang dengan membawa cerita.</p><small>Untuk semua perantau yang sedang rindu rumah.</small></div>',
+ v:[[1,'Ingat ya guys. Merantau bukan meninggalkan. Merantau adalah pulang, dengan membawa cerita.'],[8.4,'Buat kalian para perantau, semangat terus! Jangan lupa share ke teman perantaumu.']],
+ f:[[0,'whoosh'],[1,'chime'],[9,'ding']]});
+SC.forEach(function(s){s.f.sort(function(a,b){return a[0]-b[0]})});
+/* ---------- audio ---------- */
+var AC,NB,mute=false;
+function A(){if(!AC){var Q=window.AudioContext||window.webkitAudioContext;if(Q){AC=new Q();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}}return AC}
+function tn(f,d,ty,v,f2,dl){var a=A();if(!a||mute)return;var t=a.currentTime+(dl||0),o=a.createOscillator(),g=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function nz(d,f,v,f2){var a=A();if(!a||mute)return;var t=a.currentTime,s=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();s.buffer=NB;b.type=f2?'bandpass':'lowpass';b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(g);g.connect(a.destination);s.start(t);s.stop(t+d+.02)}
+var X={pop:function(){tn(520,.12,'sine',.3,1000)},thud:function(){tn(140,.18,'sine',.5,50);nz(.08,500,.2)},whoosh:function(){nz(.6,300,.25,2800)},
+zip:function(){for(var i=0;i<12;i++)tn(1500+i*90,.03,'square',.05,0,i*.035)},check:function(){tn(660,.09,'triangle',.3);tn(990,.14,'triangle',.3,0,.09)},
+ding:function(){tn(880,.5,'sine',.25);tn(1320,.5,'sine',.15)},step:function(){nz(.07,350,.35);tn(90,.08,'sine',.3)},
+honk:function(){tn(330,.3,'square',.1);tn(415,.3,'square',.1)},ring:function(){for(var i=0;i<4;i++)tn(1046+(i%2)*160,.1,'sine',.2,0,i*.14)},
+chime:function(){[523,659,784,1046].forEach(function(f,i){tn(f,.6,'triangle',.18,0,i*.18)})},bird:function(){for(var i=0;i<3;i++)tn(2400,.09,'sine',.07,3400,i*.13)},
+rum:function(){nz(.16,170,.3);tn(58,.16,'sawtooth',.07)}};
+/* ---------- suara narasi ---------- */
+var vo=null,SS=window.speechSynthesis;
+function pick(){if(!SS)return;var l=SS.getVoices().filter(function(v){return /^id/i.test(v.lang)});vo=l.filter(function(v){return /ardi|andika|male|pria|rizki/i.test(v.name)})[0]||l[0]||null}
+if(SS){pick();SS.onvoiceschanged=pick}
+function say(t,done){if(mute||!SS)return false;var u=new SpeechSynthesisUtterance(t);u.lang='id-ID';if(vo)u.voice=vo;u.pitch=.75;u.rate=1.1;u.onend=u.onerror=done;SS.speak(u);return true}
+/* ---------- mesin ---------- */
+var stg=document.getElementById('stage');
+stg.innerHTML=SC.map(function(s){return '<section class="s">'+s.h+'</section>'}).join('')+'<div class="cap" id="cap"></div><div class="go" id="go"><b>MERANTAU</b><span>Cerita singkat sebelum berangkat</span><button id="st">▶ Mulai (dengan suara)</button></div>';
+var sc=[].slice.call(stg.querySelectorAll('.s')),pg=document.getElementById('pg'),pp=document.getElementById('pp'),rp=document.getElementById('rp'),mb=document.getElementById('mt'),cap=document.getElementById('cap'),go=document.getElementById('go');
+var cur=-1,t=0,li=0,fi=0,spk=false,vend=0,endAt=0,run=false,last=0,mn=0,gt=0,N=SC.length,real=false;
+var PN=[262,294,330,392,440,523];
+function show(n){cur=n;t=0;li=0;fi=0;spk=false;endAt=0;if(SS)SS.cancel();cap.innerHTML='';sc.forEach(function(s,k){s.classList.remove('on');if(k===n){void s.offsetWidth;s.classList.add('on')}})}
+function tick(ts){
+ var dt=last?Math.min(.1,(ts-last)/1000):0;last=ts;
+ if(run&&cur>=0){var S=SC[cur];t+=dt;gt+=dt;
+  if(gt>=mn){tn(PN[Math.floor(Math.random()*6)]/2,.7,'triangle',.03);mn=gt+.6+Math.random()*.4}
+  while(fi<S.f.length&&S.f[fi][0]<=t){if(X[S.f[fi][1]])X[S.f[fi][1]]();fi++}
+  if(spk&&t>=vend)spk=false;
+  if(!spk&&li<S.v.length&&t>=S.v[li][0]){var tx=S.v[li][1];cap.innerHTML='<span>'+tx+'</span>';spk=true;var my=li;
+   real=say(tx,function(){if(my===li-1){spk=false}});vend=t+(real?tx.length*.16+2.5:tx.length*.065+.5);li++;if(li>=S.v.length)endAt=0}
+  if(li>=S.v.length&&!spk&&!endAt)endAt=t+.9;
+  if(t>=S.d&&endAt&&t>=endAt){if(cur<N-1)show(cur+1);else{run=false;pp.textContent='Putar';stg.classList.add('paused')}}
+  pg.style.width=((cur+Math.min(1,t/S.d))/N*100)+'%'}
+ requestAnimationFrame(tick)}
+function start(){A();if(AC&&AC.state==='suspended')AC.resume();go.style.display='none';run=true;pp.textContent='Jeda';stg.classList.remove('paused');gt=0;mn=0;show(0)}
+document.getElementById('st').onclick=start;
+pp.onclick=function(){if(cur<0)return start();if(!run&&cur===N-1&&t>=SC[cur].d){return rp.onclick()}run=!run;pp.textContent=run?'Jeda':'Putar';stg.classList.toggle('paused',!run);if(SS){run?SS.resume():SS.pause()}if(AC){run?AC.resume():AC.suspend()}};
+rp.onclick=function(){if(AC&&AC.state==='suspended')AC.resume();go.style.display='none';run=true;pp.textContent='Jeda';stg.classList.remove('paused');show(0)};
+mb.onclick=function(){mute=!mute;mb.textContent='Suara: '+(mute?'mati':'nyala');if(mute&&SS)SS.cancel()};
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

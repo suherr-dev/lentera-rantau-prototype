@@ -88,6 +88,16 @@
     Bandung: { level: 'medium', count: 22033 },
     Surabaya: { level: 'low', count: null },
   };
+  const featuredProvinces = [
+    'Jawa Barat',
+    'Jawa Timur',
+    'Jawa Tengah',
+    'Sumatera Utara',
+    'Banten',
+  ];
+  const featuredProvinceOrder = new Map(
+    featuredProvinces.map((province, index) => [province, index]),
+  );
   const provinceProfiles = {
     Aceh: {
       overview:
@@ -476,8 +486,83 @@
       : new Intl.NumberFormat('id-ID').format(value) + ' jiwa';
   }
 
+  function formatCompactPopulation(value) {
+    if (value == null) {
+      return 'Belum tersedia';
+    }
+
+    const formatter = new Intl.NumberFormat('id-ID', {
+      maximumFractionDigits: 1,
+    });
+    if (value >= 1000000) {
+      return formatter.format(value / 1000000) + ' juta jiwa';
+    }
+    if (value >= 1000) {
+      return formatter.format(value / 1000) + ' ribu jiwa';
+    }
+    return formatPopulation(value);
+  }
+
+  function provincePhotoPath(province) {
+    const slug = province
+      .toLocaleLowerCase('id')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    return 'assets/provinces/' + slug + '.jpeg';
+  }
+
   function dataCategory(level) {
     return level || 'unknown';
+  }
+
+  function makeCardIcon(kind) {
+    const namespace = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(namespace, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'capital-item-icon capital-item-icon--' + kind);
+    svg.setAttribute('aria-hidden', 'true');
+
+    const path = document.createElementNS(namespace, 'path');
+    const paths = {
+      pin: 'M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z',
+      people:
+        'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm8 2c-1.1 0-2.4.2-3.5.6 1.5.8 2.5 2 2.5 3.4V20h7v-3.5c0-2.3-4-3.5-6-3.5zM8 13c-2.3 0-7 1.2-7 3.5V20h13v-3.5C14 14.2 10.3 13 8 13z',
+      bag: 'M8 5V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3zm2 0h4V4h-4v1zM5 8v10h14V8h-2v2h-2V8H9v2H7V8H5z',
+    };
+    path.setAttribute('d', paths[kind]);
+    svg.append(path);
+
+    if (kind === 'pin') {
+      const center = document.createElementNS(namespace, 'circle');
+      center.setAttribute('cx', '12');
+      center.setAttribute('cy', '9');
+      center.setAttribute('r', '2.5');
+      center.setAttribute('class', 'capital-item-pin-center');
+      svg.append(center);
+    }
+
+    return svg;
+  }
+
+  function appendCapitalStat(card, kind, label, value) {
+    const row = document.createElement('span');
+    row.className = 'capital-item-stat';
+    row.append(makeCardIcon(kind));
+
+    const copy = document.createElement('span');
+    copy.className = 'capital-item-stat-copy';
+
+    const statLabel = document.createElement('span');
+    statLabel.className = 'capital-item-stat-label';
+    statLabel.textContent = label;
+
+    const statValue = document.createElement('strong');
+    statValue.className = 'capital-item-stat-value';
+    statValue.textContent = value;
+
+    copy.append(statLabel, statValue);
+    row.append(copy);
+    card.append(row);
   }
 
   function makeCapitalPopup(capital) {
@@ -521,6 +606,13 @@
         'Data konsentrasi perantau Minang: belum tersedia untuk kota ini.';
     }
     popup.append(diaspora);
+
+    const profileImage = document.createElement('img');
+    profileImage.className = 'capital-popup-image';
+    profileImage.src = provincePhotoPath(capital.province);
+    profileImage.alt = 'Foto daerah ' + capital.province;
+    profileImage.decoding = 'async';
+    popup.append(profileImage);
 
     const profileTitle = document.createElement('h3');
     profileTitle.className = 'capital-popup-section-title';
@@ -733,10 +825,15 @@
     capitalGrid.replaceChildren();
     const matches = capitals.filter(
       (capital) =>
-        !normalizedQuery ||
-        (capital.city + ' ' + capital.province)
-          .toLocaleLowerCase('id')
-          .includes(normalizedQuery),
+        featuredProvinceOrder.has(capital.province) &&
+        (!normalizedQuery ||
+          (capital.city + ' ' + capital.province)
+            .toLocaleLowerCase('id')
+            .includes(normalizedQuery)),
+    ).sort(
+      (first, second) =>
+        featuredProvinceOrder.get(first.province) -
+        featuredProvinceOrder.get(second.province),
     );
 
     if (!matches.length) {
@@ -748,23 +845,58 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'capital-item';
+      button.setAttribute(
+        'aria-label',
+        capital.city +
+          ', ' +
+          capital.province +
+          '. Buka jumlah penduduk dan profil daerah.',
+      );
 
-      const marker = document.createElement('span');
-      marker.className =
-        'capital-color category-' +
+      const title = document.createElement('span');
+      title.className =
+        'capital-item-pill category-' +
         dataCategory(capital.diaspora && capital.diaspora.level);
-      marker.setAttribute('aria-hidden', 'true');
+      title.append(makeCardIcon('pin'));
 
       const city = document.createElement('span');
       city.className = 'capital-item-city';
       city.textContent = capital.city;
+      title.append(city);
 
       const province = document.createElement('span');
       province.className = 'capital-item-province';
       province.textContent = capital.province;
+      button.append(title, province);
 
-      button.append(marker, city, province);
-      button.onclick = () => focusCapital(capital);
+      appendCapitalStat(
+        button,
+        'people',
+        'Total penduduk',
+        formatCompactPopulation(capital.dukcapil2026),
+      );
+      appendCapitalStat(
+        button,
+        'bag',
+        'Total perantau',
+        capital.diaspora && capital.diaspora.count != null
+          ? formatCompactPopulation(capital.diaspora.count)
+          : 'Data belum tersedia',
+      );
+
+      button.onclick = () => {
+        openModal('Profil ' + capital.province, (element) => {
+          const profile = makeCapitalPopup(capital);
+          profile.classList.add('capital-popup--modal');
+          element.append(profile);
+          element.append(
+            makeButton('Tampilkan penanda di peta', () => {
+              $('modal').close();
+              focusCapital(capital);
+            }),
+          );
+        });
+      };
       capitalGrid.append(button);
     });
   }

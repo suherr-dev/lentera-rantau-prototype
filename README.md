@@ -50,6 +50,9 @@ Untuk Papua dan provinsi hasil pemekaran di wilayah Papua, file sumber tidak mer
 - Angka penduduk dan data kategori perantau: lembar kerja yang dilampirkan pengguna.
 - Profil gambaran daerah, suku/adat, pakaian, makanan, dan wisata tiap provinsi:
   dokumen `Profil_38_Provinsi (bahan info di peta).docx` yang dilampirkan pengguna.
+- Foto daerah 38 provinsi:
+  dokumen `FOTO DAERAH PROVINSI INDONESIA.docx` yang dilampirkan pengguna;
+  foto tersimpan di `assets/provinces/` dan tampil di atas profil pada popup peta.
 
 Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplikasi harus berjalan tanpa internet, unduh GeoJSON tersebut ke folder lokal proyek, simpan misalnya sebagai `data/provinsi-indonesia.geojson`, lalu ubah `geojsonUrl` di `peta.js` ke lokasi berkas itu. Untuk penggunaan offline sepenuhnya, unduh juga berkas CSS dan JavaScript Leaflet 1.9.4, simpan di proyek, dan ubah tautan CDN di `peta.html`.
 
@@ -57,6 +60,8 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 
 - `index.html` — mengarahkan ke halaman utama.
 - `home.html` — halaman utama dan review perantau.
+- `assets/merantau-video.html` — animasi merantau yang dibuka dari video
+  utama pada halaman Home.
 - `peta.html` — peta interaktif, daftar ibu kota, dan popup profil daerah.
 - `tips.html` — tips sebelum dan selama merantau.
 - `kuis.html` — informasi kuesioner.
