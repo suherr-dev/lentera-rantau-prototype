@@ -798,17 +798,18 @@
       });
 
       mapBounds = provinceLayer.getBounds();
-      requestAnimationFrame(() => {
-        leafletMap.invalidateSize();
-        leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
-      });
-      $('mapStatus').hidden = true;
+$('mapStatus').hidden = true;
 
-      if (pendingCapital) {
-        const capital = pendingCapital;
-        pendingCapital = null;
-        focusCapital(capital);
-      }
+requestAnimationFrame(() => {
+  leafletMap.invalidateSize();
+  leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
+
+  if (pendingCapital) {
+    const capital = pendingCapital;
+    pendingCapital = null;
+    focusCapital(capital);
+  }
+});
     } catch (error) {
       showMapError(
         'Peta tidak dapat dimuat: ' +
