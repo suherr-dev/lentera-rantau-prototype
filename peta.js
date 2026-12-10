@@ -626,6 +626,7 @@
         minZoom: 3,
         maxZoom: 12,
       });
+      leafletMap.setView([-2.5, 118], 5);
       leafletMap.attributionControl.setPrefix('Leaflet');
       leafletMap.attributionControl.addAttribution(
         'Batas administrasi: <a href="' +
