@@ -1,67 +1,82 @@
 (() => {
   const groups = [
-    [
-      'Sebelum Berangkat',
-      'Riset tujuan dan biaya hidup',
-      'Siapkan dana darurat',
-      'Lengkapi dokumen dan kebutuhan penting',
-      'Bangun kontak atau komunitas di daerah tujuan',
-    ],
-    [
-      'Saat Sudah Merantau',
-      'Kenali lingkungan secara perlahan',
-      'Jaga komunikasi dengan keluarga',
-      'Hormati budaya dan kebiasaan setempat',
-      'Cari dukungan saat menghadapi kesulitan',
-    ],
-  ];
-  const illustrations = [
-    [
-      {
-        alt: 'Wisatawan merencanakan perjalanan dengan peta',
-        src: 'https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=85',
-      },
-      {
-        alt: 'Menyusun anggaran dan menghitung tabungan',
-        src: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=85',
-      },
-      {
-        alt: 'Menyiapkan dokumen penting di atas meja',
-        src: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=85',
-      },
-      {
-        alt: 'Sekelompok teman membangun koneksi bersama',
-        src: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=85',
-      },
-    ],
-    [
-      {
-        alt: 'Pemandangan kota yang menjadi lingkungan baru perantau',
-        src: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85',
-      },
-      {
-        alt: 'Seseorang menjaga komunikasi melalui panggilan video',
-        src: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85',
-      },
-      {
-        alt: 'Rumah Gadang Minangkabau di Padang Panjang',
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Rumah_Gadang_Minangkabau_PDIKM%2C_Padang_Panjang.jpg/960px-Rumah_Gadang_Minangkabau_PDIKM%2C_Padang_Panjang.jpg',
-      },
-      {
-        alt: 'Teman-teman bekerja sama dan saling mendukung',
-        src: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85',
-      },
-    ],
+    {
+      title: 'Sebelum Berangkat',
+      tips: [
+        {
+          title: 'Riset tujuan dan biaya hidup',
+          description:
+            'Sebelum berangkat, cari informasi mengenai daerah tujuan, seperti biaya tempat tinggal, makanan, transportasi, fasilitas umum, dan peluang pendidikan atau pekerjaan.',
+          image: '01_riset_tujuan.png',
+          alt: 'Perantau mencari informasi tujuan dengan peta',
+        },
+        {
+          title: 'Siapkan dana darurat',
+          description:
+            'Sisihkan sebagian uang sebagai tabungan khusus untuk menghadapi kebutuhan mendadak, seperti biaya kesehatan, kebutuhan sehari-hari, atau kondisi tidak terduga lainnya.',
+          image: '02_dana_darurat.png',
+          alt: 'Celengan, uang, dan perisai sebagai dana darurat',
+        },
+        {
+          title: 'Lengkapi dokumen dan kebutuhan penting',
+          description:
+            'Pastikan dokumen penting sudah tersedia dan tersimpan dengan baik, seperti KTP, KK, ijazah, kartu mahasiswa, serta dokumen pendukung lainnya sesuai kebutuhan.',
+          image: '03_lengkapi_dokumen.png',
+          alt: 'Dokumen identitas dan pendidikan yang perlu disiapkan',
+        },
+        {
+          title: 'Bangun kontak atau komunitas di daerah tujuan',
+          description:
+            'Cobalah mencari kenalan, saudara, teman kampus, atau komunitas di daerah tujuan. Hubungan tersebut dapat membantu mendapatkan informasi dan dukungan ketika mulai merantau.',
+          image: '04_kontak_komunitas.png',
+          alt: 'Perantau berkenalan dengan teman-teman baru',
+        },
+      ],
+    },
+    {
+      title: 'Saat Sudah Merantau',
+      tips: [
+        {
+          title: 'Kenali lingkungan secara perlahan',
+          description:
+            'Mulailah mengenali lingkungan sekitar, seperti lokasi tempat tinggal, kampus, pasar, rumah sakit, tempat ibadah, dan transportasi umum. Tidak perlu terburu-buru, lakukan secara bertahap.',
+          image: '05_kenali_lingkungan.png',
+          alt: 'Perantau mengenali lingkungan baru dengan peta',
+        },
+        {
+          title: 'Jaga komunikasi dengan keluarga',
+          description:
+            'Luangkan waktu untuk menghubungi keluarga, baik melalui telepon, pesan, maupun video call. Ceritakan kegiatan sehari-hari dan kabarkan keadaan diri secara rutin.',
+          image: '06_komunikasi_keluarga.png',
+          alt: 'Perantau menghubungi keluarga melalui telepon',
+        },
+        {
+          title: 'Hormati budaya dan kebiasaan setempat',
+          description:
+            'Setiap daerah memiliki adat, bahasa, aturan, dan kebiasaan yang berbeda. Pelajari serta hargai perbedaan tersebut agar dapat hidup berdampingan dengan masyarakat setempat.',
+          image: '07_hormati_budaya.png',
+          alt: 'Perantau menghormati budaya dan masyarakat setempat',
+        },
+        {
+          title: 'Cari dukungan saat menghadapi kesulitan',
+          description:
+            'Jika mengalami masalah, jangan ragu meminta bantuan kepada teman, keluarga, dosen, komunitas, atau pihak yang dapat dipercaya. Menghadapi masalah bersama dapat membantu menemukan solusi.',
+          image: '08_cari_dukungan.png',
+          alt: 'Teman-teman memberi dukungan kepada perantau',
+        },
+      ],
+    },
   ];
 
+  const tipGroups = document.getElementById('tipGroups');
   groups.forEach((group, groupIndex) => {
     const heading = document.createElement('h3');
     heading.className = 'group-title' + (groupIndex ? ' green-bg' : '');
-    heading.textContent = group[0];
+    heading.textContent = group.title;
 
     const grid = document.createElement('div');
     grid.className = 'tip-grid';
-    group.slice(1).forEach((text, tipIndex) => {
+    group.tips.forEach((tip, tipIndex) => {
       const card = document.createElement('article');
       card.className = 'tip-card';
 
@@ -69,24 +84,37 @@
       number.className = 'number';
       number.textContent = String(groupIndex * 4 + tipIndex + 1);
 
-      const illustration = illustrations[groupIndex][tipIndex];
       const imageFrame = document.createElement('div');
       imageFrame.className = 'tip-illustration';
 
       const image = document.createElement('img');
-      image.src = illustration.src;
-      image.alt = illustration.alt;
+      image.src = 'ilustrasi_merantau_8_gambar_png/' + tip.image;
+      image.alt = tip.alt;
       image.loading = 'lazy';
       image.decoding = 'async';
       imageFrame.append(image);
 
       const title = document.createElement('b');
-      title.textContent = text;
+      title.textContent = tip.title;
 
-      card.append(number, imageFrame, title);
+      const learnMore = document.createElement('button');
+      learnMore.className = 'tip-more';
+      learnMore.type = 'button';
+      learnMore.textContent = 'Pelajari selengkapnya';
+      learnMore.setAttribute('aria-label', 'Pelajari selengkapnya: ' + tip.title);
+      learnMore.addEventListener('click', () => {
+        window.LenteraCommon.openModal(tip.title, (content) => {
+          const description = document.createElement('p');
+          description.className = 'tip-detail';
+          description.textContent = tip.description;
+          content.append(description);
+        });
+      });
+
+      card.append(number, imageFrame, title, learnMore);
       grid.append(card);
     });
 
-    document.getElementById('tipGroups').append(heading, grid);
+    tipGroups.append(heading, grid);
   });
 })();

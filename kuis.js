@@ -147,6 +147,13 @@
     renderSection();
   }
 
+  function scrollToQuizTop() {
+    document.getElementById('quiz').scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }
+
   function renderProgress() {
     const questionsBefore = sections
       .slice(0, currentSection)
@@ -333,6 +340,7 @@
     });
     navigation.append(back, next);
     flow.append(navigation);
+    scrollToQuizTop();
   }
 
   function summaryItem(title, value) {
@@ -483,6 +491,7 @@
     reviews.href = 'home.html#allReviews';
     actions.append(repeat, backToMenu, home, reviews);
     flow.append(actions);
+    scrollToQuizTop();
   }
 
   document

@@ -622,7 +622,7 @@ h2 {
 
 .tip-illustration {
   display: grid;
-  height: 142px;
+  aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
   margin: 0 0 14px;
@@ -649,6 +649,22 @@ h2 {
   color: var(--green);
   font-size: 15px;
   line-height: 1.4;
+}
+
+.tip-more {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #e6eddf;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tip-detail {
+  margin: 0;
+  line-height: 1.7;
 }
 
 .number {
@@ -1803,10 +1819,6 @@ dialog h2 {
   .tip-card {
     min-width: 0;
     padding: 46px 10px 14px;
-  }
-
-  .tip-illustration {
-    height: clamp(100px, 32vw, 140px);
   }
 
   .quiz-panel {
