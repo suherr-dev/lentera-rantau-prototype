@@ -309,10 +309,6 @@ function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
 
- function profile(review) {
-  const element = document.createElement('div');
-  element.className = 'profile';
-
 const colors = [
   '#6485A5',
   '#A4779B',
