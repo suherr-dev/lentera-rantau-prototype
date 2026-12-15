@@ -307,13 +307,34 @@ function getAllReviews() {
   const element = document.createElement('div');
   element.className = 'profile';
 
-  element.innerHTML = `${avatar}
-    <div>
-      <div class="name"></div>
-      <div class="address"></div>
-      <div class="stars"></div>
-    </div>
-  `;
+const colors = [
+  '#6485A5',
+  '#A4779B',
+  '#6D9B83',
+  '#C18B62',
+  '#7889B8',
+  '#B47777',
+];
+
+const colorIndex = (review.name || '')
+  .split('')
+  .reduce((total, char) => total + char.charCodeAt(0), 0) % colors.length;
+
+  element.innerHTML = `
+  ${review.isExample ? avatar : `<span class="avatar avatar-initial">${(review.name || '?').trim().charAt(0).toUpperCase()}</span>`}
+  <div>
+    <div class="name"></div>
+    <div class="address"></div>
+    <div class="stars"></div>
+  </div>
+`;
+
+if (!review.isExample) {
+  element.querySelector('.avatar-initial').style.setProperty(
+    '--avatar-color',
+    colors[colorIndex]
+  );
+}
 
   element.querySelector('.name').textContent = review.name;
 
