@@ -4,6 +4,7 @@
     {
       id: 1,
       name: 'MUHAMMAD ABDUL ROUF',
+      photo: 'assets/profil/rouf.jpg',
       origin: 'Padang',
       destination: 'Jakarta',
       duration: '3 tahun',
@@ -13,6 +14,7 @@
     {
       id: 2,
       name: 'MUHAMMAD MUKHLIS DZIKRULLAH',
+      photo: 'assets/profil/muklis.jpg',
       origin: 'Bukittinggi',
       destination: 'Pekanbaru',
       duration: '2 tahun',
@@ -22,6 +24,7 @@
     {
       id: 3,
       name: 'MUKTI',
+      photo: 'assets/profil/mukti.jpg',
       origin: 'Payakumbuh',
       destination: 'Bandung',
       duration: '1 tahun',
@@ -299,15 +302,45 @@
   }
 
   function profile(review) {
-    const element = document.createElement('div');
-    element.className = 'profile';
-    element.innerHTML = `${avatar}
-      <div>
-        <div class="name"></div>
-        <div class="address"></div>
-        <div class="stars" aria-label="Rating belum tersedia">☆☆☆☆☆</div>
-      </div>
-    `;
+  const element = document.createElement('div');
+  element.className = 'profile';
+
+  element.innerHTML = `${avatar}
+    <div>
+      <div class="name"></div>
+      <div class="address"></div>
+      <div class="stars" aria-label="Rating belum tersedia">☆☆☆☆☆</div>
+    </div>
+  `;
+
+  element.querySelector('.name').textContent = review.name;
+  element.querySelector('.address').textContent =
+    'Asal: ' + review.origin + ' · Tujuan: ' + review.destination;
+
+  const avatarElement = element.querySelector('.avatar');
+
+  if (review.photo) {
+    const image = document.createElement('img');
+    image.src = review.photo;
+    image.alt = 'Foto profil ' + review.name;
+
+    image.style.width = '100%';
+    image.style.height = '100%';
+    image.style.objectFit = 'cover';
+    image.style.borderRadius = '50%';
+
+    avatarElement.style.overflow = 'hidden';
+    avatarElement.append(image);
+  }
+
+  const stars = element.querySelector('.stars');
+  stars.textContent =
+    '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+
+  stars.setAttribute('aria-label', 'Rating ' + review.rating + ' dari 5');
+
+  return element;
+}
     element.querySelector('.name').textContent = review.name;
     element.querySelector('.address').textContent =
       'Asal: ' + review.origin + ' · Tujuan: ' + review.destination;
