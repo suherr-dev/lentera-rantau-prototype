@@ -6,29 +6,29 @@
         {
           title: 'Riset tujuan dan biaya hidup',
           description:
-            'Sebelum memutuskan untuk merantau, penting bagi calon perantau untuk mencari informasi mengenai daerah tujuan. Pelajari kondisi lingkungan, peluang pendidikan atau pekerjaan, biaya tempat tinggal, transportasi, serta kebutuhan sehari-hari. Dengan informasi yang cukup, perantau dapat mempersiapkan diri dan menghindari kesulitan saat tiba di daerah baru.',
-          image: '01_riset_tujuan.png',
+            'Sebelum berangkat, cari informasi mengenai daerah tujuan, seperti biaya tempat tinggal, makanan, transportasi, fasilitas umum, dan peluang pendidikan atau pekerjaan.',
+          image: '01_riset_tujuan.jpg',
           alt: 'Perantau mencari informasi tujuan dengan peta',
         },
         {
           title: 'Siapkan dana darurat',
           description:
-            'Persiapan keuangan menjadi salah satu hal penting sebelum memulai kehidupan di rantau. Selain menyiapkan biaya keberangkatan dan kebutuhan sehari-hari, calon perantau sebaiknya memiliki dana darurat untuk menghadapi kebutuhan mendadak. Pengelolaan keuangan yang baik dapat membantu perantau menjalani kehidupan dengan lebih tenang dan mandiri.',
-          image: '02_dana_darurat.png',
+            'Sisihkan sebagian uang sebagai tabungan khusus untuk menghadapi kebutuhan mendadak, seperti biaya kesehatan, kebutuhan sehari-hari, atau kondisi tidak terduga lainnya.',
+          image: '02_dana_darurat.jpg',
           alt: 'Celengan, uang, dan perisai sebagai dana darurat',
         },
         {
           title: 'Lengkapi dokumen dan kebutuhan penting',
           description:
-            'Pastikan seluruh dokumen penting sudah dipersiapkan sebelum berangkat merantau, seperti kartu identitas, kartu keluarga, ijazah, dokumen pendidikan, serta dokumen pendukung lainnya. Simpan dokumen tersebut dengan aman, baik dalam bentuk fisik maupun salinan digital. Persiapan ini akan mempermudah berbagai keperluan administrasi di daerah tujuan.',
-          image: '03_lengkapi_dokumen.png',
+            'Pastikan dokumen penting sudah tersedia dan tersimpan dengan baik, seperti KTP, KK, ijazah, kartu mahasiswa, serta dokumen pendukung lainnya sesuai kebutuhan.',
+          image: '03_lengkapi_dokumen.jpg',
           alt: 'Dokumen identitas dan pendidikan yang perlu disiapkan',
         },
         {
           title: 'Bangun kontak atau komunitas di daerah tujuan',
           description:
-            'Sebelum berangkat, usahakan untuk mencari kenalan, saudara, atau komunitas yang berada di daerah tujuan. Keberadaan orang yang dikenal dapat membantu memberikan informasi mengenai lingkungan sekitar, tempat tinggal, maupun kebiasaan masyarakat setempat. Bagi masyarakat Minangkabau, komunitas perantau juga dapat menjadi tempat untuk saling mengenal dan menjaga hubungan kekeluargaan.',
-          image: '04_kontak_komunitas.png',
+            'Cobalah mencari kenalan, saudara, teman kampus, atau komunitas di daerah tujuan. Hubungan tersebut dapat membantu mendapatkan informasi dan dukungan ketika mulai merantau.',
+          image: '04_kontak_komunitas.jpg',
           alt: 'Perantau berkenalan dengan teman-teman baru',
         },
       ],
@@ -39,29 +39,34 @@
         {
           title: 'Kenali lingkungan secara perlahan',
           description:
+<<<<<<< HEAD
             'Setelah sampai di daerah tujuan, luangkan waktu untuk mengenali lingkungan sekitar. Pelajari lokasi tempat tinggal, kampus atau tempat kerja, fasilitas kesehatan, tempat ibadah, pusat perbelanjaan, dan transportasi umum. Manfaatkan peta digital untuk mempermudah perjalanan serta membantu menemukan lokasi yang dibutuhkan.',
           image: '05_kenali_lingkungan.png',
+=======
+            'Mulailah mengenali lingkungan sekitar, seperti lokasi tempat tinggal, kampus, pasar, rumah sakit, tempat ibadah, dan transportasi umum. Tidak perlu terburu-buru, lakukan secara bertahap.',
+          image: '05_kenali_lingkungan.jpg',
+>>>>>>> 0cecf87e28868cecd78ec6207624f39deef258a4
           alt: 'Perantau mengenali lingkungan baru dengan peta',
         },
         {
           title: 'Jaga komunikasi dengan keluarga',
           description:
-            'Jarak yang jauh bukan alasan untuk melupakan keluarga di kampung halaman. Usahakan tetap meluangkan waktu untuk menghubungi orang tua, saudara, dan kerabat melalui telepon atau pesan. Ceritakan pengalaman selama berada di rantau dan kabarkan keadaanmu secara berkala. Komunikasi yang terjaga dapat mempererat hubungan kekeluargaan meskipun terpisah oleh jarak.',
-          image: '06_komunikasi_keluarga.png',
+            'Luangkan waktu untuk menghubungi keluarga, baik melalui telepon, pesan, maupun video call. Ceritakan kegiatan sehari-hari dan kabarkan keadaan diri secara rutin.',
+          image: '06_komunikasi_keluarga.jpg',
           alt: 'Perantau menghubungi keluarga melalui telepon',
         },
         {
           title: 'Hormati budaya dan kebiasaan setempat',
           description:
-            'Setiap daerah memiliki budaya, adat istiadat, bahasa, dan kebiasaan yang berbeda. Sebagai perantau, penting untuk menghormati perbedaan tersebut dan tidak memaksakan kebiasaan dari daerah asal kepada masyarakat setempat. Tetaplah menjaga sopan santun, menghargai aturan lingkungan, serta memperkenalkan budaya Minangkabau melalui sikap dan perilaku yang baik.',
-          image: '07_hormati_budaya.png',
+            'Setiap daerah memiliki adat, bahasa, aturan, dan kebiasaan yang berbeda. Pelajari serta hargai perbedaan tersebut agar dapat hidup berdampingan dengan masyarakat setempat.',
+          image: '07_hormati_budaya.jpg',
           alt: 'Perantau menghormati budaya dan masyarakat setempat',
         },
         {
           title: 'Cari dukungan saat menghadapi kesulitan',
           description:
-            'Kehidupan di rantau tidak selalu berjalan sesuai harapan. Terkadang perantau menghadapi kesulitan dalam beradaptasi, mengatur keuangan, pendidikan, pekerjaan, maupun kehidupan sosial. Jangan ragu untuk meminta bantuan kepada teman, keluarga, saudara sesama perantau, atau komunitas Minangkabau. Saling mendukung dan berbagi pengalaman dapat membantu menghadapi tantangan selama berada di rantau.',
-          image: '08_cari_dukungan.png',
+            'Jika mengalami masalah, jangan ragu meminta bantuan kepada teman, keluarga, dosen, komunitas, atau pihak yang dapat dipercaya. Menghadapi masalah bersama dapat membantu menemukan solusi.',
+          image: '08_cari_dukungan.jpg',
           alt: 'Teman-teman memberi dukungan kepada perantau',
         },
       ],
