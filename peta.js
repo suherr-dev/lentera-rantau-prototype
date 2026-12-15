@@ -503,16 +503,28 @@
     return formatPopulation(value);
   }
 
+  function populationCategory(value) {
+    if (value == null || value <= 15000000) {
+      return 'gray';
+    }
+    if (value > 40000000) {
+      return 'red';
+    }
+    if (value > 25000000) {
+      return 'yellow';
+    }
+    if (value > 15000000) {
+      return 'green';
+    }
+    return 'gray';
+  }
+
   function provincePhotoPath(province) {
     const slug = province
       .toLocaleLowerCase('id')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '');
     return 'assets/provinces/' + slug + '.jpeg';
-  }
-
-  function dataCategory(level) {
-    return level || 'unknown';
   }
 
   function makeCardIcon(kind) {
@@ -567,7 +579,9 @@
 
   function makeCapitalPopup(capital) {
     const popup = document.createElement('div');
-    popup.className = 'capital-popup';
+    popup.className =
+      'capital-popup population-' +
+      populationCategory(capital.dukcapil2026);
 
     const title = document.createElement('strong');
     title.textContent = capital.city;
@@ -642,12 +656,23 @@
     return popup;
   }
 
-  function provinceStyle() {
+  function provinceStyle(capital) {
+    const category = populationCategory(
+      capital && capital.dukcapil2026,
+    );
+    const colors = {
+      red: { border: '#a61e24', fill: '#e57373' },
+      yellow: { border: '#997500', fill: '#f2cf5b' },
+      green: { border: '#216738', fill: '#77bd83' },
+      gray: { border: '#68717b', fill: '#aab2bb' },
+    };
+    const color = colors[category];
+
     return {
-      color: '#596d4d',
+      color: color.border,
       weight: 0.85,
       opacity: 0.9,
-      fillColor: '#c8d9b8',
+      fillColor: color.fill,
       fillOpacity: 0.88,
     };
   }
@@ -756,7 +781,7 @@
           features: matched.map((item) => item.feature),
         },
         {
-          style: provinceStyle,
+          style: (feature) => provinceStyle(featureProvince(feature)),
           onEachFeature: (feature, layer) => {
             const capital = featureProvince(feature);
             layer.bindPopup(makeCapitalPopup(capital));
@@ -770,14 +795,12 @@
       ).addTo(leafletMap);
 
       capitals.forEach((capital) => {
-        const level = dataCategory(
-          capital.diaspora && capital.diaspora.level,
-        );
+        const category = populationCategory(capital.dukcapil2026);
         const icon = L.divIcon({
           className: 'capital-marker-shell',
           html:
-            '<span class="capital-marker-dot category-' +
-            level +
+            '<span class="capital-marker-dot population-' +
+            category +
             '"></span>',
           iconSize: [18, 18],
           iconAnchor: [9, 9],
@@ -845,7 +868,8 @@ requestAnimationFrame(() => {
     matches.forEach((capital) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'capital-item';
+      const category = populationCategory(capital.dukcapil2026);
+      button.className = 'capital-item population-' + category;
       button.setAttribute(
         'aria-label',
         capital.city +
@@ -855,9 +879,7 @@ requestAnimationFrame(() => {
       );
 
       const title = document.createElement('span');
-      title.className =
-        'capital-item-pill category-' +
-        dataCategory(capital.diaspora && capital.diaspora.level);
+      title.className = 'capital-item-pill population-' + category;
       title.append(makeCardIcon('pin'));
 
       const city = document.createElement('span');
@@ -904,10 +926,10 @@ requestAnimationFrame(() => {
 
   function renderLegend() {
     const entries = [
-      ['high', 'Tinggi'],
-      ['medium', 'Sedang'],
-      ['low', 'Rendah'],
-      ['unknown', 'Data belum tersedia'],
+      ['red', 'Lebih dari 40 juta jiwa'],
+      ['yellow', 'Lebih dari 25 hingga 40 juta jiwa'],
+      ['green', 'Lebih dari 15 hingga 25 juta jiwa'],
+      ['gray', '15 juta jiwa atau kurang'],
     ];
     const legend = $('populationLegend');
     legend.replaceChildren();
@@ -917,7 +939,7 @@ requestAnimationFrame(() => {
       item.className = 'legend-item';
 
       const dot = document.createElement('i');
-      dot.className = 'capital-color category-' + level;
+      dot.className = 'capital-color population-' + level;
       dot.setAttribute('aria-hidden', 'true');
 
       item.append(dot, document.createTextNode(label));
