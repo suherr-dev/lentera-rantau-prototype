@@ -504,19 +504,22 @@
   }
 
   function populationCategory(value) {
-    if (value == null || value <= 15000000) {
-      return 'gray';
-    }
-    if (value > 40000000) {
+    if (value != null && value > 10000000) {
       return 'red';
     }
-    if (value > 25000000) {
+    if (value != null && value > 5000000) {
       return 'yellow';
     }
-    if (value > 15000000) {
-      return 'green';
-    }
-    return 'gray';
+    return 'green';
+  }
+
+  function populationCategoryLabel(value) {
+    const labels = {
+      red: 'Lebih dari 10 juta jiwa',
+      yellow: 'Lebih dari 5 juta hingga 10 juta jiwa',
+      green: '5 juta jiwa atau kurang',
+    };
+    return labels[populationCategory(value)];
   }
 
   function provincePhotoPath(province) {
@@ -597,6 +600,13 @@
       formatPopulation(capital.dukcapil2026);
     popup.append(currentPopulation);
 
+    const populationCategoryDescription = document.createElement('p');
+    populationCategoryDescription.className = 'capital-popup-category';
+    populationCategoryDescription.textContent =
+      'Kategori jumlah penduduk: ' +
+      populationCategoryLabel(capital.dukcapil2026);
+    popup.append(populationCategoryDescription);
+
     const censusPopulation = document.createElement('p');
     censusPopulation.textContent =
       'Penduduk provinsi (BPS SP2020): ' +
@@ -664,7 +674,6 @@
       red: { border: '#a61e24', fill: '#e57373' },
       yellow: { border: '#997500', fill: '#f2cf5b' },
       green: { border: '#216738', fill: '#77bd83' },
-      gray: { border: '#68717b', fill: '#aab2bb' },
     };
     const color = colors[category];
 
@@ -875,7 +884,9 @@ requestAnimationFrame(() => {
         capital.city +
           ', ' +
           capital.province +
-          '. Buka jumlah penduduk dan profil daerah.',
+          '. Kategori jumlah penduduk: ' +
+          populationCategoryLabel(capital.dukcapil2026) +
+          '. Buka profil daerah.',
       );
 
       const title = document.createElement('span');
@@ -890,7 +901,13 @@ requestAnimationFrame(() => {
       const province = document.createElement('span');
       province.className = 'capital-item-province';
       province.textContent = capital.province;
-      button.append(title, province);
+
+      const categoryLabel = document.createElement('span');
+      categoryLabel.className = 'capital-item-category population-' + category;
+      categoryLabel.textContent = populationCategoryLabel(
+        capital.dukcapil2026,
+      );
+      button.append(title, province, categoryLabel);
 
       appendCapitalStat(
         button,
@@ -926,10 +943,9 @@ requestAnimationFrame(() => {
 
   function renderLegend() {
     const entries = [
-      ['red', 'Lebih dari 40 juta jiwa'],
-      ['yellow', 'Lebih dari 25 hingga 40 juta jiwa'],
-      ['green', 'Lebih dari 15 hingga 25 juta jiwa'],
-      ['gray', '15 juta jiwa atau kurang'],
+      ['red', populationCategoryLabel(10000001)],
+      ['yellow', populationCategoryLabel(5000001)],
+      ['green', populationCategoryLabel(5000000)],
     ];
     const legend = $('populationLegend');
     legend.replaceChildren();
