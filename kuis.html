@@ -15,8 +15,6 @@
         <a class="peta" href="peta.html">PETA</a>
         <a class="tips" href="tips.html">TIPS</a>
         <a class="quiz" href="kuis.html" aria-current="page">KUESIONER</a>
-
-        </a>
         <button class="icon" id="search" aria-label="Cari daerah">
           <svg viewBox="0 0 24 24">
             <circle cx="10" cy="10" r="7"></circle>
@@ -28,16 +26,40 @@
 
     <main>
       <section id="quiz" class="page">
-        <h2>Kuesioner Perantauan Orang Minangkabau</h2>
-        <div class="quiz-panel">
-          <div class="placeholder quiz-image" aria-label="Tempat gambar"></div>
-          <p>
-            Kuesioner ini bertujuan untuk mengetahui pengalaman dan pandangan
-            orang Minangkabau tentang tradisi merantau, baik yang sudah maupun
-            belum merantau.
-          </p>
-          <button class="primary" id="formLink">Isi Kuesioner</button>
-          <p class="muted">Kuesioner akan terbuka di tab baru.</p>
+        <h2>Kenali Langkah Rantau Kamu</h2>
+        <div class="quiz-panel quiz-panel--readiness">
+          <div class="readiness-menu" id="quizMenu">
+            <article class="readiness-choice">
+              <span class="readiness-choice__step">Bagikan cerita</span>
+              <h3>Saya Sudah Merantau</h3>
+              <p>
+                Bagikan pengalaman dan ceritamu selama menjalani kehidupan di
+                perantauan.
+              </p>
+              <a
+                class="primary readiness-action"
+                id="formLink"
+                href="https://forms.gle/C4ENimVNGsUhXQ8D6"
+                >Bagikan Pengalaman</a
+              >
+            </article>
+            <article class="readiness-choice readiness-choice--featured">
+              <span class="readiness-choice__step">Kenali kesiapanmu</span>
+              <h3>Saya Belum Merantau</h3>
+              <p>
+                Kenali minat dan kesiapanmu sebelum memulai perjalanan
+                merantau.
+              </p>
+              <button
+                class="primary readiness-action"
+                id="startReadiness"
+                type="button"
+              >
+                Mulai Tes Kesiapan
+              </button>
+            </article>
+          </div>
+          <div class="readiness-flow" id="quizFlow" hidden></div>
         </div>
       </section>
     </main>

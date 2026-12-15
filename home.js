@@ -4,6 +4,7 @@
     {
       id: 1,
       name: 'MUHAMMAD ABDUL ROUF',
+      photo: 'assets/profil/rouf.jpg',
       origin: 'Padang',
       destination: 'Jakarta',
       duration: '3 tahun',
@@ -13,6 +14,7 @@
     {
       id: 2,
       name: 'MUHAMMAD MUKHLIS DZIKRULLAH',
+      photo: 'assets/profil/muklis.jpg',
       origin: 'Bukittinggi',
       destination: 'Pekanbaru',
       duration: '2 tahun',
@@ -22,6 +24,7 @@
     {
       id: 3,
       name: 'MUKTI',
+      photo: 'assets/profil/mukti.jpg',
       origin: 'Payakumbuh',
       destination: 'Bandung',
       duration: '1 tahun',
@@ -299,10 +302,14 @@ function getAllReviews() {
     const note = document.createElement('p');
     note.className = 'review-note';
     note.textContent =
-      'Nama, profil, ulasan, dan rating merupakan data contoh fiktif, bukan hasil survei nyata.';
+      'Berikut adalah beberapa pengalaman merantau dan ulasan';
     return note;
   }
+function profile(review) {
+  const element = document.createElement('div');
+  element.className = 'profile';
 
+<<<<<<< HEAD
  function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
@@ -358,6 +365,49 @@ if (!review.isExample) {
 }
 
   function reviewCard(review, back = null) {
+=======
+  const avatarElement = document.createElement('span');
+  avatarElement.className = 'avatar';
+
+  if (review.photo) {
+    const img = document.createElement('img');
+    img.src = review.photo;
+    img.alt = 'Foto profil ' + review.name;
+
+    img.onerror = function () {
+      this.style.display = 'none';
+    };
+
+    avatarElement.appendChild(img);
+  } else {
+    avatarElement.textContent = '👤';
+  }
+
+  const info = document.createElement('div');
+
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = review.name;
+
+  const address = document.createElement('div');
+  address.className = 'address';
+  address.textContent =
+    'Asal: ' + review.origin +
+    ' · Tujuan: ' + review.destination;
+
+  const stars = document.createElement('div');
+  stars.className = 'stars';
+  stars.textContent =
+    '★'.repeat(review.rating) +
+    '☆'.repeat(5 - review.rating);
+
+  info.append(name, address, stars);
+  element.append(avatarElement, info);
+
+  return element;
+}
+    function reviewCard(review, back = null) {
+>>>>>>> 6c0390961d154bcf8fa2e42246e52ae55191f19c
     const button = document.createElement('button');
     button.className = 'review';
     button.setAttribute(
@@ -466,15 +516,13 @@ element.append(
   document.getElementById('allReviews').onclick = showAll;
   document.getElementById('play').onclick = () => {
     openModal('Video Lentera Rantau', (element) => {
-      const placeholder = document.createElement('div');
-      placeholder.className = 'placeholder video';
-      placeholder.innerHTML = '<span class="play">▶</span>';
-      element.append(placeholder);
-
-      const message = document.createElement('p');
-      message.className = 'center muted';
-      message.textContent = 'Video belum tersedia.';
-      element.append(message);
+      const video = document.createElement('iframe');
+      video.className = 'merantau-animation-frame';
+      video.src = 'assets/vid_merantau_v3.mp4';
+      video.title = 'Video animasi Merantau: sebelum berangkat';
+      video.setAttribute('sandbox', 'allow-scripts');
+      video.setAttribute('allow', 'autoplay');
+      element.append(video);
     });
   };
   // Mengambil review dari Google Sheets melalui Apps Script

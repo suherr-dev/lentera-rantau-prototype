@@ -81,6 +81,20 @@
     'Papua Barat Daya': [632788, null],
     'Papua Pegunungan': [1481059, null],
   };
+  const minangPopulationByProvince = {
+    'Sumatera Barat': { count: 4281439, nationalShare: 0.662483232660958 },
+    Riau: { count: 624145, nationalShare: 0.0965763140031129 },
+    'Sumatera Utara': { count: 345403, nationalShare: 0.0534455111963041 },
+    'DKI Jakarta': { count: 305538, nationalShare: 0.0472770491238198 },
+    'Jawa Barat': { count: 202203, nationalShare: 0.0312876341561199 },
+    Jambi: { count: 168947, nationalShare: 0.0261418076278492 },
+    'Kepulauan Riau': { count: 156770, nationalShare: 0.0242576144105424 },
+    Banten: { count: 86217, nationalShare: 0.01334068215624 },
+    Bengkulu: { count: 73333, nationalShare: 0.0113470921577362 },
+    'Sumatera Selatan': { count: 69996, nationalShare: 0.0108307455398375 },
+    Lampung: { count: 69884, nationalShare: 0.0108134153567776 },
+  };
+  const minangPopulationOtherProvinces = 78838;
   const diasporaByCity = {
     Medan: { level: 'high', count: 181403 },
     Pekanbaru: { level: 'high', count: 343121 },
@@ -503,8 +517,38 @@
     return formatPopulation(value);
   }
 
-  function dataCategory(level) {
-    return level || 'unknown';
+  function formatNationalShare(value) {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'percent',
+      maximumFractionDigits: 2,
+    }).format(value);
+  }
+
+  function populationCategory(value) {
+    if (value != null && value > 10000000) {
+      return 'red';
+    }
+    if (value != null && value > 5000000) {
+      return 'yellow';
+    }
+    return 'green';
+  }
+
+  function populationCategoryLabel(value) {
+    const labels = {
+      red: 'Lebih dari 10 juta jiwa',
+      yellow: 'Lebih dari 5 juta hingga 10 juta jiwa',
+      green: '5 juta jiwa atau kurang',
+    };
+    return labels[populationCategory(value)];
+  }
+
+  function provincePhotoPath(province) {
+    const slug = province
+      .toLocaleLowerCase('id')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    return 'assets/provinces/' + slug + '.jpeg';
   }
 
   function makeCardIcon(kind) {
@@ -559,7 +603,9 @@
 
   function makeCapitalPopup(capital) {
     const popup = document.createElement('div');
-    popup.className = 'capital-popup';
+    popup.className =
+      'capital-popup population-' +
+      populationCategory(capital.dukcapil2026);
 
     const title = document.createElement('strong');
     title.textContent = capital.city;
@@ -574,6 +620,27 @@
       'Penduduk provinsi (Dukcapil Semester I 2026): ' +
       formatPopulation(capital.dukcapil2026);
     popup.append(currentPopulation);
+
+    const minangData = minangPopulationByProvince[capital.province];
+    const minangPopulation = document.createElement('p');
+    minangPopulation.className = 'capital-popup-minang';
+    minangPopulation.textContent = minangData
+      ? 'Penduduk Minangkabau (BPS SP2010): ' +
+        formatPopulation(minangData.count) +
+        ' (' +
+        formatNationalShare(minangData.nationalShare) +
+        ' dari total nasional)'
+      : 'Penduduk Minangkabau (BPS SP2010): tidak dirinci per provinsi; termasuk agregat provinsi lainnya ' +
+        formatPopulation(minangPopulationOtherProvinces) +
+        '.';
+    popup.append(minangPopulation);
+
+    const populationCategoryDescription = document.createElement('p');
+    populationCategoryDescription.className = 'capital-popup-category';
+    populationCategoryDescription.textContent =
+      'Kategori jumlah penduduk: ' +
+      populationCategoryLabel(capital.dukcapil2026);
+    popup.append(populationCategoryDescription);
 
     const censusPopulation = document.createElement('p');
     censusPopulation.textContent =
@@ -598,6 +665,13 @@
         'Data konsentrasi perantau Minang: belum tersedia untuk kota ini.';
     }
     popup.append(diaspora);
+
+    const profileImage = document.createElement('img');
+    profileImage.className = 'capital-popup-image';
+    profileImage.src = provincePhotoPath(capital.province);
+    profileImage.alt = 'Foto daerah ' + capital.province;
+    profileImage.decoding = 'async';
+    popup.append(profileImage);
 
     const profileTitle = document.createElement('h3');
     profileTitle.className = 'capital-popup-section-title';
@@ -627,12 +701,22 @@
     return popup;
   }
 
-  function provinceStyle() {
+  function provinceStyle(capital) {
+    const category = populationCategory(
+      capital && capital.dukcapil2026,
+    );
+    const colors = {
+      red: { border: '#a61e24', fill: '#e57373' },
+      yellow: { border: '#997500', fill: '#f2cf5b' },
+      green: { border: '#216738', fill: '#77bd83' },
+    };
+    const color = colors[category];
+
     return {
-      color: '#596d4d',
+      color: color.border,
       weight: 0.85,
       opacity: 0.9,
-      fillColor: '#c8d9b8',
+      fillColor: color.fill,
       fillOpacity: 0.88,
     };
   }
@@ -703,6 +787,7 @@
         minZoom: 3,
         maxZoom: 12,
       });
+      leafletMap.setView([-2.5, 118], 5);
       leafletMap.attributionControl.setPrefix('Leaflet');
       leafletMap.attributionControl.addAttribution(
         'Batas administrasi: <a href="' +
@@ -740,7 +825,7 @@
           features: matched.map((item) => item.feature),
         },
         {
-          style: provinceStyle,
+          style: (feature) => provinceStyle(featureProvince(feature)),
           onEachFeature: (feature, layer) => {
             const capital = featureProvince(feature);
             layer.bindPopup(makeCapitalPopup(capital));
@@ -753,21 +838,18 @@
         },
       ).addTo(leafletMap);
 
+      const markerIcon = L.icon({
+        iconUrl: 'assets/logo%20map.png',
+        alt: 'Penanda ibu kota provinsi',
+        iconSize: [32, 32],
+        iconAnchor: [16, 29],
+        popupAnchor: [0, -27],
+        tooltipAnchor: [0, -25],
+      });
+
       capitals.forEach((capital) => {
-        const level = dataCategory(
-          capital.diaspora && capital.diaspora.level,
-        );
-        const icon = L.divIcon({
-          className: 'capital-marker-shell',
-          html:
-            '<span class="capital-marker-dot category-' +
-            level +
-            '"></span>',
-          iconSize: [18, 18],
-          iconAnchor: [9, 9],
-        });
         const marker = L.marker([capital.lat, capital.lon], {
-          icon,
+          icon: markerIcon,
           title: capital.city,
           alt: capital.city,
         }).addTo(leafletMap);
@@ -782,17 +864,18 @@
       });
 
       mapBounds = provinceLayer.getBounds();
-      requestAnimationFrame(() => {
-        leafletMap.invalidateSize();
-        leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
-      });
-      $('mapStatus').hidden = true;
+$('mapStatus').hidden = true;
 
-      if (pendingCapital) {
-        const capital = pendingCapital;
-        pendingCapital = null;
-        focusCapital(capital);
-      }
+requestAnimationFrame(() => {
+  leafletMap.invalidateSize();
+  leafletMap.fitBounds(mapBounds, { padding: [22, 22] });
+
+  if (pendingCapital) {
+    const capital = pendingCapital;
+    pendingCapital = null;
+    focusCapital(capital);
+  }
+});
     } catch (error) {
       showMapError(
         'Peta tidak dapat dimuat: ' +
@@ -828,19 +911,20 @@
     matches.forEach((capital) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'capital-item';
+      const category = populationCategory(capital.dukcapil2026);
+      button.className = 'capital-item population-' + category;
       button.setAttribute(
         'aria-label',
         capital.city +
           ', ' +
           capital.province +
-          '. Buka jumlah penduduk dan profil daerah.',
+          '. Kategori jumlah penduduk: ' +
+          populationCategoryLabel(capital.dukcapil2026) +
+          '. Buka profil daerah.',
       );
 
       const title = document.createElement('span');
-      title.className =
-        'capital-item-pill category-' +
-        dataCategory(capital.diaspora && capital.diaspora.level);
+      title.className = 'capital-item-pill population-' + category;
       title.append(makeCardIcon('pin'));
 
       const city = document.createElement('span');
@@ -851,13 +935,28 @@
       const province = document.createElement('span');
       province.className = 'capital-item-province';
       province.textContent = capital.province;
-      button.append(title, province);
+
+      const categoryLabel = document.createElement('span');
+      categoryLabel.className = 'capital-item-category population-' + category;
+      categoryLabel.textContent = populationCategoryLabel(
+        capital.dukcapil2026,
+      );
+      button.append(title, province, categoryLabel);
 
       appendCapitalStat(
         button,
         'people',
         'Total penduduk',
         formatCompactPopulation(capital.dukcapil2026),
+      );
+      const minangData = minangPopulationByProvince[capital.province];
+      appendCapitalStat(
+        button,
+        'people',
+        'Masyarakat Minang (SP2010)',
+        minangData
+          ? formatCompactPopulation(minangData.count)
+          : 'Tidak dirinci',
       );
       appendCapitalStat(
         button,
@@ -887,10 +986,9 @@
 
   function renderLegend() {
     const entries = [
-      ['high', 'Tinggi'],
-      ['medium', 'Sedang'],
-      ['low', 'Rendah'],
-      ['unknown', 'Data belum tersedia'],
+      ['red', populationCategoryLabel(10000001)],
+      ['yellow', populationCategoryLabel(5000001)],
+      ['green', populationCategoryLabel(5000000)],
     ];
     const legend = $('populationLegend');
     legend.replaceChildren();
@@ -900,7 +998,7 @@
       item.className = 'legend-item';
 
       const dot = document.createElement('i');
-      dot.className = 'capital-color category-' + level;
+      dot.className = 'capital-color population-' + level;
       dot.setAttribute('aria-hidden', 'true');
 
       item.append(dot, document.createTextNode(label));
@@ -966,6 +1064,44 @@
     }
   };
 
+  function initializeWorldMap() {
+    const status = $('worldMapStatus');
+    if (!window.L) {
+      status.textContent =
+        'Leaflet gagal dimuat. Periksa koneksi internet untuk membuka peta dunia.';
+      status.classList.add('map-status-error');
+      return;
+    }
+
+    const worldMap = L.map('worldMap', {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true,
+      minZoom: 2,
+      maxZoom: 12,
+    }).setView([18, 0], 2);
+
+    const worldTiles = L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+      },
+    );
+    worldTiles.once('load', () => {
+      status.hidden = true;
+    });
+    worldTiles.once('tileerror', () => {
+      status.textContent =
+        'Peta dunia tidak dapat dimuat sepenuhnya. Periksa koneksi internet.';
+      status.classList.add('map-status-error');
+      status.hidden = false;
+    });
+    worldTiles.addTo(worldMap);
+  }
+
+  initializeWorldMap();
   window.addEventListener('lentera:search', () => showSearch());
   const params = new URLSearchParams(window.location.search);
   const requestedCity = params.get('capital');
