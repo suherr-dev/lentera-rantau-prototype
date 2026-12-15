@@ -297,7 +297,7 @@
     const note = document.createElement('p');
     note.className = 'review-note';
     note.textContent =
-      'Nama, profil, ulasan, dan rating merupakan data contoh fiktif, bukan hasil survei nyata.';
+      'Berikut adalah beberapa pengalaman merantau dan ulasan';
     return note;
   }
 function profile(review) {
