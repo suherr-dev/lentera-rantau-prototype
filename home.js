@@ -403,7 +403,6 @@
       video.className = 'merantau-animation-frame';
       video.src = 'assets/Vid_merantau.mp4';
       video.title = 'Video animasi Merantau: sebelum berangkat';
-      video.poster = 'assets/lentera-rantau thumbnail.png';
       video.setAttribute('sandbox', 'allow-scripts');
       video.setAttribute('allow', 'autoplay');
       element.append(video);
