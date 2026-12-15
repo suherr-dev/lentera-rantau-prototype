@@ -40,7 +40,7 @@
           title: 'Kenali lingkungan secara perlahan',
           description:
             'Setelah sampai di daerah tujuan, luangkan waktu untuk mengenali lingkungan sekitar. Pelajari lokasi tempat tinggal, kampus atau tempat kerja, fasilitas kesehatan, tempat ibadah, pusat perbelanjaan, dan transportasi umum. Manfaatkan peta digital untuk mempermudah perjalanan serta membantu menemukan lokasi yang dibutuhkan.',
-          image: '05_kenali_lingkungan.png',
+          image: '05_kenali_lingkungan.jpg',
           alt: 'Perantau mengenali lingkungan baru dengan peta',
         },
         {
