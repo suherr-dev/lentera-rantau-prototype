@@ -39,7 +39,7 @@
         {
           title: 'Kenali lingkungan secara perlahan',
           description:
-            'Ketika tiba di daerah rantau, jangan terburu-buru dalam menyesuaikan diri. Mulailah dengan mengenali lingkungan tempat tinggal, fasilitas umum, jalur transportasi, serta lokasi penting di sekitar. Amati kebiasaan masyarakat dan pelajari kondisi lingkungan agar kamu lebih mudah beradaptasi. Berikan waktu kepada diri sendiri untuk mengenal tempat baru dan membangun rasa nyaman.',
+            'Setelah sampai di daerah tujuan, luangkan waktu untuk mengenali lingkungan sekitar. Pelajari lokasi tempat tinggal, kampus atau tempat kerja, fasilitas kesehatan, tempat ibadah, pusat perbelanjaan, dan transportasi umum. Manfaatkan peta digital untuk mempermudah perjalanan serta membantu menemukan lokasi yang dibutuhkan.',
           image: '05_kenali_lingkungan.png',
           alt: 'Perantau mengenali lingkungan baru dengan peta',
         },
