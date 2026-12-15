@@ -4,15 +4,12 @@ Peta menggunakan Leaflet.js dan GeoJSON batas administrasi provinsi Indonesia. B
 
 ## Menjalankan di VS Code
 
-random
-hai
-
 1. Buka folder proyek ini di VS Code.
 2. Pastikan komputer terhubung ke internet. Leaflet dan file GeoJSON dimuat dari CDN dan GitHub.
 3. Jika belum ada, pasang ekstensi **Live Server** dari panel Extensions.
 4. Klik kanan `index.html`, lalu pilih **Open with Live Server**. Halaman akan
    mengarahkan ke `home.html`.
-5. Gunakan menu **PETA**, **TIPS**, dan **KUIS** untuk berpindah halaman.
+5. Gunakan menu **PETA**, **TIPS**, dan **KUESIONER** untuk berpindah halaman.
 
 Tidak perlu memasang Node.js, npm, atau menjalankan server API. Hindari membuka `index.html` langsung dengan alamat `file://`; Live Server menyajikan berkas melalui HTTP sehingga browser dapat meminta GeoJSON dengan benar.
 
@@ -64,7 +61,7 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
   utama pada halaman Home.
 - `peta.html` — peta interaktif, daftar ibu kota, dan popup profil daerah.
 - `tips.html` — tips sebelum dan selama merantau.
-- `kuis.html` — informasi kuesioner.
+- `kuis.html` — kuesioner dan tes kesiapan merantau.
 - `home.js`, `peta.js`, `tips.js`, dan `kuis.js` — JavaScript untuk halaman
   masing-masing.
 - `shared.js` — fitur bersama seperti dialog dan navigasi pencarian.
@@ -87,8 +84,3 @@ Berkas GeoJSON yang dipakai kode adalah versi `v2026.06` pada GitHub. Jika aplik
 2. Pastikan membuka proyek melalui Live Server, bukan `file://`.
 3. Cek koneksi ke `unpkg.com` dan `raw.githubusercontent.com`; keduanya diperlukan oleh konfigurasi awal.
 4. Jika sumber GeoJSON berubah atau tidak lagi menyediakan 38 fitur provinsi yang dikenali, pesan kesalahan akan muncul di atas peta. Periksa kembali alamat GeoJSON dan nama provinsinya di `peta.js`.
-
-## Pemberitahuan singkat 
-
-1. Coba mengkoneksikan git dlu biar org ni bisa join
-2. virly mencoba nambahin readme

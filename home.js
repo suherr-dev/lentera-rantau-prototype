@@ -302,7 +302,7 @@ function getAllReviews() {
     const note = document.createElement('p');
     note.className = 'review-note';
     note.textContent =
-      'Berikut adalah beberapa pengalaman merantau dan ulasan';
+      'Profil ini adalah data contoh fiktif, bukan hasil survei nyata.';
     return note;
   }
 function profile(review) {
@@ -465,12 +465,26 @@ element.append(
       isExample: true,
     })).map((review) => reviewCard(review))
   );
-  document.getElementById('allReviews').onclick = showAll;
+  const allReviewsButton = document.getElementById('allReviews');
+  function updateReviewsButton() {
+    allReviewsButton.textContent =
+      '➜ Lihat semua ' + getAllReviews().length + ' review';
+  }
+  allReviewsButton.onclick = showAll;
+  updateReviewsButton();
+  if (window.location.hash === '#allReviews') {
+    showAll();
+  }
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#allReviews') {
+      showAll();
+    }
+  });
   document.getElementById('play').onclick = () => {
     openModal('Video Lentera Rantau', (element) => {
       const video = document.createElement('iframe');
       video.className = 'merantau-animation-frame';
-      video.src = 'assets/vid_lentau.mp4';
+      video.src = 'assets/merantau-video.html';
       video.title = 'Video animasi Merantau: sebelum berangkat';
       video.setAttribute('sandbox', 'allow-scripts');
       video.setAttribute('allow', 'autoplay');
@@ -501,6 +515,7 @@ function loadGoogleReviews() {
       rating: null,
       isExample: false,
     }));
+    updateReviewsButton();
 
     // Tampilkan ulang tiga review pertama
     const container = document.getElementById('homeReviews');
