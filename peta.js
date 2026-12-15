@@ -838,18 +838,19 @@
         },
       ).addTo(leafletMap);
 
-      const markerIcon = L.icon({
-        iconUrl: 'assets/logo%20map.png',
-        alt: 'Penanda ibu kota provinsi',
-        iconSize: [32, 32],
-        iconAnchor: [16, 29],
-        popupAnchor: [0, -27],
-        tooltipAnchor: [0, -25],
-      });
-
       capitals.forEach((capital) => {
+        const category = populationCategory(capital.dukcapil2026);
+        const icon = L.divIcon({
+          className: 'capital-marker-shell',
+          html:
+            '<span class="capital-marker-dot population-' +
+            category +
+            '"></span>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+        });
         const marker = L.marker([capital.lat, capital.lon], {
-          icon: markerIcon,
+          icon,
           title: capital.city,
           alt: capital.city,
         }).addTo(leafletMap);
@@ -1037,8 +1038,8 @@ requestAnimationFrame(() => {
           const button = makeButton(
             '⌖ ' + capital.city + ' — ' + capital.province,
             () => {
-              window.location.href =
-                'peta.html?capital=' + encodeURIComponent(capital.city);
+              $('modal').close();
+              focusCapital(capital);
             },
             'result',
           );
@@ -1064,44 +1065,6 @@ requestAnimationFrame(() => {
     }
   };
 
-  function initializeWorldMap() {
-    const status = $('worldMapStatus');
-    if (!window.L) {
-      status.textContent =
-        'Leaflet gagal dimuat. Periksa koneksi internet untuk membuka peta dunia.';
-      status.classList.add('map-status-error');
-      return;
-    }
-
-    const worldMap = L.map('worldMap', {
-      zoomControl: true,
-      scrollWheelZoom: true,
-      attributionControl: true,
-      minZoom: 2,
-      maxZoom: 12,
-    }).setView([18, 0], 2);
-
-    const worldTiles = L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
-      },
-    );
-    worldTiles.once('load', () => {
-      status.hidden = true;
-    });
-    worldTiles.once('tileerror', () => {
-      status.textContent =
-        'Peta dunia tidak dapat dimuat sepenuhnya. Periksa koneksi internet.';
-      status.classList.add('map-status-error');
-      status.hidden = false;
-    });
-    worldTiles.addTo(worldMap);
-  }
-
-  initializeWorldMap();
   window.addEventListener('lentera:search', () => showSearch());
   const params = new URLSearchParams(window.location.search);
   const requestedCity = params.get('capital');
