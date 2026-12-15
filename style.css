@@ -1120,7 +1120,7 @@ dialog::backdrop {
   backdrop-filter: blur(6px);
 }
 
-.merantau-animation-frame {
+.merantau-video-player {
   display: block;
   width: 100%;
   height: min(78vh, 760px);
@@ -1128,6 +1128,7 @@ dialog::backdrop {
   border: 0;
   border-radius: 12px;
   background: #17191b;
+  object-fit: contain;
 }
 
 dialog h2 {

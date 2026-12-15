@@ -482,13 +482,20 @@ element.append(
   });
   document.getElementById('play').onclick = () => {
     openModal('Video Lentera Rantau', (element) => {
-      const video = document.createElement('iframe');
-      video.className = 'merantau-animation-frame';
-      video.src = 'assets/merantau-video.html';
-      video.title = 'Video animasi Merantau: sebelum berangkat';
-      video.setAttribute('sandbox', 'allow-scripts');
-      video.setAttribute('allow', 'autoplay');
+      const video = document.createElement('video');
+      video.className = 'merantau-video-player';
+      video.src = 'assets/vid_lentau.mp4';
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', 'Video Merantau Lentera Rantau');
       element.append(video);
+      document.getElementById('modal').addEventListener(
+        'close',
+        () => video.pause(),
+        { once: true },
+      );
     });
   };
   // Mengambil review dari Google Sheets melalui Apps Script
