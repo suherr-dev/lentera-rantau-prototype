@@ -7,28 +7,28 @@
           title: 'Riset tujuan dan biaya hidup',
           description:
             'Sebelum berangkat, cari informasi mengenai daerah tujuan, seperti biaya tempat tinggal, makanan, transportasi, fasilitas umum, dan peluang pendidikan atau pekerjaan.',
-          image: '01_riset_tujuan.png',
+          image: '01_riset_tujuan.jpg',
           alt: 'Perantau mencari informasi tujuan dengan peta',
         },
         {
           title: 'Siapkan dana darurat',
           description:
             'Sisihkan sebagian uang sebagai tabungan khusus untuk menghadapi kebutuhan mendadak, seperti biaya kesehatan, kebutuhan sehari-hari, atau kondisi tidak terduga lainnya.',
-          image: '02_dana_darurat.png',
+          image: '02_dana_darurat.jpg',
           alt: 'Celengan, uang, dan perisai sebagai dana darurat',
         },
         {
           title: 'Lengkapi dokumen dan kebutuhan penting',
           description:
             'Pastikan dokumen penting sudah tersedia dan tersimpan dengan baik, seperti KTP, KK, ijazah, kartu mahasiswa, serta dokumen pendukung lainnya sesuai kebutuhan.',
-          image: '03_lengkapi_dokumen.png',
+          image: '03_lengkapi_dokumen.jpg',
           alt: 'Dokumen identitas dan pendidikan yang perlu disiapkan',
         },
         {
           title: 'Bangun kontak atau komunitas di daerah tujuan',
           description:
             'Cobalah mencari kenalan, saudara, teman kampus, atau komunitas di daerah tujuan. Hubungan tersebut dapat membantu mendapatkan informasi dan dukungan ketika mulai merantau.',
-          image: '04_kontak_komunitas.png',
+          image: '04_kontak_komunitas.jpg',
           alt: 'Perantau berkenalan dengan teman-teman baru',
         },
       ],
@@ -40,28 +40,28 @@
           title: 'Kenali lingkungan secara perlahan',
           description:
             'Mulailah mengenali lingkungan sekitar, seperti lokasi tempat tinggal, kampus, pasar, rumah sakit, tempat ibadah, dan transportasi umum. Tidak perlu terburu-buru, lakukan secara bertahap.',
-          image: '05_kenali_lingkungan.png',
+          image: '05_kenali_lingkungan.jpg',
           alt: 'Perantau mengenali lingkungan baru dengan peta',
         },
         {
           title: 'Jaga komunikasi dengan keluarga',
           description:
             'Luangkan waktu untuk menghubungi keluarga, baik melalui telepon, pesan, maupun video call. Ceritakan kegiatan sehari-hari dan kabarkan keadaan diri secara rutin.',
-          image: '06_komunikasi_keluarga.png',
+          image: '06_komunikasi_keluarga.jpg',
           alt: 'Perantau menghubungi keluarga melalui telepon',
         },
         {
           title: 'Hormati budaya dan kebiasaan setempat',
           description:
             'Setiap daerah memiliki adat, bahasa, aturan, dan kebiasaan yang berbeda. Pelajari serta hargai perbedaan tersebut agar dapat hidup berdampingan dengan masyarakat setempat.',
-          image: '07_hormati_budaya.png',
+          image: '07_hormati_budaya.jpg',
           alt: 'Perantau menghormati budaya dan masyarakat setempat',
         },
         {
           title: 'Cari dukungan saat menghadapi kesulitan',
           description:
             'Jika mengalami masalah, jangan ragu meminta bantuan kepada teman, keluarga, dosen, komunitas, atau pihak yang dapat dipercaya. Menghadapi masalah bersama dapat membantu menemukan solusi.',
-          image: '08_cari_dukungan.png',
+          image: '08_cari_dukungan.jpg',
           alt: 'Teman-teman memberi dukungan kepada perantau',
         },
       ],
