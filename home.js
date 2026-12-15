@@ -300,58 +300,51 @@
       'Nama, profil, ulasan, dan rating merupakan data contoh fiktif, bukan hasil survei nyata.';
     return note;
   }
-
-  function profile(review) {
+function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
 
-  element.innerHTML = `${avatar}
-    <div>
-      <div class="name"></div>
-      <div class="address"></div>
-      <div class="stars" aria-label="Rating belum tersedia">☆☆☆☆☆</div>
-    </div>
-  `;
-
-  element.querySelector('.name').textContent = review.name;
-  element.querySelector('.address').textContent =
-    'Asal: ' + review.origin + ' · Tujuan: ' + review.destination;
-
-  const avatarElement = element.querySelector('.avatar');
+  const avatarElement = document.createElement('span');
+  avatarElement.className = 'avatar';
 
   if (review.photo) {
-    const image = document.createElement('img');
-    image.src = review.photo;
-    image.alt = 'Foto profil ' + review.name;
+    const img = document.createElement('img');
+    img.src = review.photo;
+    img.alt = 'Foto profil ' + review.name;
 
-    image.style.width = '100%';
-    image.style.height = '100%';
-    image.style.objectFit = 'cover';
-    image.style.borderRadius = '50%';
+    img.onerror = function () {
+      this.style.display = 'none';
+    };
 
-    avatarElement.style.overflow = 'hidden';
-    avatarElement.append(image);
+    avatarElement.appendChild(img);
+  } else {
+    avatarElement.textContent = '👤';
   }
 
-  const stars = element.querySelector('.stars');
-  stars.textContent =
-    '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+  const info = document.createElement('div');
 
-  stars.setAttribute('aria-label', 'Rating ' + review.rating + ' dari 5');
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = review.name;
+
+  const address = document.createElement('div');
+  address.className = 'address';
+  address.textContent =
+    'Asal: ' + review.origin +
+    ' · Tujuan: ' + review.destination;
+
+  const stars = document.createElement('div');
+  stars.className = 'stars';
+  stars.textContent =
+    '★'.repeat(review.rating) +
+    '☆'.repeat(5 - review.rating);
+
+  info.append(name, address, stars);
+  element.append(avatarElement, info);
 
   return element;
 }
-    element.querySelector('.name').textContent = review.name;
-    element.querySelector('.address').textContent =
-      'Asal: ' + review.origin + ' · Tujuan: ' + review.destination;
-    const stars = element.querySelector('.stars');
-    stars.textContent =
-      '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-    stars.setAttribute('aria-label', 'Rating ' + review.rating + ' dari 5');
-    return element;
-  }
-
-  function reviewCard(review, back = null) {
+    function reviewCard(review, back = null) {
     const button = document.createElement('button');
     button.className = 'review';
     button.setAttribute(
