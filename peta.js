@@ -1064,6 +1064,44 @@ requestAnimationFrame(() => {
     }
   };
 
+  function initializeWorldMap() {
+    const status = $('worldMapStatus');
+    if (!window.L) {
+      status.textContent =
+        'Leaflet gagal dimuat. Periksa koneksi internet untuk membuka peta dunia.';
+      status.classList.add('map-status-error');
+      return;
+    }
+
+    const worldMap = L.map('worldMap', {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true,
+      minZoom: 2,
+      maxZoom: 12,
+    }).setView([18, 0], 2);
+
+    const worldTiles = L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+      },
+    );
+    worldTiles.once('load', () => {
+      status.hidden = true;
+    });
+    worldTiles.once('tileerror', () => {
+      status.textContent =
+        'Peta dunia tidak dapat dimuat sepenuhnya. Periksa koneksi internet.';
+      status.classList.add('map-status-error');
+      status.hidden = false;
+    });
+    worldTiles.addTo(worldMap);
+  }
+
+  initializeWorldMap();
   window.addEventListener('lentera:search', () => showSearch());
   const params = new URLSearchParams(window.location.search);
   const requestedCity = params.get('capital');
