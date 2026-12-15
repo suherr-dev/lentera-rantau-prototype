@@ -40,7 +40,7 @@
           <h2>Peta Ibu Kota Provinsi Indonesia</h2>
           <p class="map-intro">
             Batas wilayah menggunakan GeoJSON. Klik penanda kota untuk melihat
-            jumlah penduduk provinsinya.
+            data penduduk provinsi dan masyarakat Minangkabau.
           </p>
           <div class="map-wrap">
             <div
@@ -64,9 +64,35 @@
             </button>
           </div>
           <p class="map-source-note">
-            Warna wilayah, titik ibu kota, dan deskripsi daerah mengikuti jumlah
-            penduduk provinsi (Dukcapil Semester I 2026), bukan jumlah penduduk
-            kota ibu kota. Lokasi penanda ibu kota memakai koordinat perkiraan.
+            Warna wilayah dan deskripsi daerah mengikuti jumlah penduduk
+            provinsi (Dukcapil Semester I 2026), bukan jumlah penduduk kota ibu
+            kota. Ikon menandai lokasi ibu kota dengan koordinat perkiraan.
+          </p>
+          <section class="world-map-section" aria-labelledby="worldMapTitle">
+            <h2 id="worldMapTitle">Peta Dunia</h2>
+            <p class="map-intro">
+              Peta geografis tambahan untuk menjelajahi benua lain. Workbook
+              yang tersedia hanya memuat sebaran masyarakat Minang di Indonesia,
+              jadi peta ini belum menampilkan data diaspora luar negeri.
+            </p>
+            <div class="map-wrap">
+              <div
+                id="worldMap"
+                class="leaflet-map world-leaflet-map"
+                role="application"
+                aria-label="Peta geografis dunia"
+              ></div>
+              <div id="worldMapStatus" class="map-status" role="status">
+                Memuat peta dunia…
+              </div>
+            </div>
+          </section>
+          <p class="map-source-note minang-data-source">
+            Data masyarakat Minangkabau pada detail provinsi dan kartu bersumber
+            dari file Excel di folder assets, berdasarkan BPS Sensus Penduduk
+            2010. Rincian tersedia untuk 11 provinsi; 78.838 jiwa lainnya hanya
+            dicatat sebagai agregat “provinsi lainnya”. Total nasional:
+            6.462.713 jiwa.
           </p>
           <label class="capital-search-label" for="capitalFilter">
             Cari ibu kota dari 5 provinsi utama
