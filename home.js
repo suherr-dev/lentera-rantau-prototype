@@ -309,7 +309,6 @@ function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
 
-<<<<<<< HEAD
  function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
@@ -365,49 +364,6 @@ if (!review.isExample) {
 }
 
   function reviewCard(review, back = null) {
-=======
-  const avatarElement = document.createElement('span');
-  avatarElement.className = 'avatar';
-
-  if (review.photo) {
-    const img = document.createElement('img');
-    img.src = review.photo;
-    img.alt = 'Foto profil ' + review.name;
-
-    img.onerror = function () {
-      this.style.display = 'none';
-    };
-
-    avatarElement.appendChild(img);
-  } else {
-    avatarElement.textContent = '👤';
-  }
-
-  const info = document.createElement('div');
-
-  const name = document.createElement('div');
-  name.className = 'name';
-  name.textContent = review.name;
-
-  const address = document.createElement('div');
-  address.className = 'address';
-  address.textContent =
-    'Asal: ' + review.origin +
-    ' · Tujuan: ' + review.destination;
-
-  const stars = document.createElement('div');
-  stars.className = 'stars';
-  stars.textContent =
-    '★'.repeat(review.rating) +
-    '☆'.repeat(5 - review.rating);
-
-  info.append(name, address, stars);
-  element.append(avatarElement, info);
-
-  return element;
-}
-    function reviewCard(review, back = null) {
->>>>>>> 6c0390961d154bcf8fa2e42246e52ae55191f19c
     const button = document.createElement('button');
     button.className = 'review';
     button.setAttribute(
