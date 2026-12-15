@@ -1,6 +1,6 @@
 (() => {
   const { openModal, closeModal, makeButton } = window.LenteraCommon;
-  const reviews = [
+  const exampleReviews = [
     {
       id: 1,
       name: 'MUHAMMAD ABDUL ROUF',
@@ -284,6 +284,11 @@
       rating: 4,
     },
   ];
+  let realReviews = [];
+
+function getAllReviews() {
+  return [...exampleReviews, ...realReviews];
+}
   const avatar = `
     <span class="avatar">
       <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -304,6 +309,63 @@ function profile(review) {
   const element = document.createElement('div');
   element.className = 'profile';
 
+<<<<<<< HEAD
+ function profile(review) {
+  const element = document.createElement('div');
+  element.className = 'profile';
+
+const colors = [
+  '#6485A5',
+  '#A4779B',
+  '#6D9B83',
+  '#C18B62',
+  '#7889B8',
+  '#B47777',
+];
+
+const colorIndex = (review.name || '')
+  .split('')
+  .reduce((total, char) => total + char.charCodeAt(0), 0) % colors.length;
+
+  element.innerHTML = `
+  ${review.isExample ? avatar : `<span class="avatar avatar-initial">${(review.name || '?').trim().charAt(0).toUpperCase()}</span>`}
+  <div>
+    <div class="name"></div>
+    <div class="address"></div>
+    <div class="stars"></div>
+  </div>
+`;
+
+if (!review.isExample) {
+  element.querySelector('.avatar-initial').style.setProperty(
+    '--avatar-color',
+    colors[colorIndex]
+  );
+}
+
+  element.querySelector('.name').textContent = review.name;
+
+  element.querySelector('.address').textContent =
+    'Asal: ' + review.origin + ' · Tujuan: ' + review.destination;
+
+  const stars = element.querySelector('.stars');
+
+  if (Number.isFinite(Number(review.rating)) && review.rating !== null) {
+    const rating = Number(review.rating);
+
+    stars.textContent =
+      '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+    stars.setAttribute('aria-label', 'Rating ' + rating + ' dari 5');
+  } else {
+    stars.remove();
+  }
+
+  return element;
+}
+
+  function reviewCard(review, back = null) {
+=======
   const avatarElement = document.createElement('span');
   avatarElement.className = 'avatar';
 
@@ -345,6 +407,7 @@ function profile(review) {
   return element;
 }
     function reviewCard(review, back = null) {
+>>>>>>> 6c0390961d154bcf8fa2e42246e52ae55191f19c
     const button = document.createElement('button');
     button.className = 'review';
     button.setAttribute(
@@ -392,46 +455,121 @@ function profile(review) {
         paragraph.style.overflowWrap = 'anywhere';
         card.append(paragraph);
 
-        element.append(
-          card,
-          fictionNote(),
-          makeButton('Kembali', closeModal),
-        );
+        if (review.isExample) {
+  element.append(fictionNote());
+}
+
+if (review.culture) {
+  const culture = document.createElement('p');
+  culture.textContent = 'Nilai Minangkabau yang diterapkan: ' + review.culture;
+  card.append(culture);
+}
+
+element.append(
+  card,
+  makeButton('Kembali', closeModal),
+);
       },
       back,
     );
   }
 
   function showAll() {
-    openModal('Semua Review Perantau', (element) => {
-      const paragraph = document.createElement('p');
-      paragraph.className = 'center';
-      paragraph.textContent =
-        'Menampilkan ' +
-        reviews.length +
-        ' pengalaman merantau dari daerah asal dan kota tujuan yang beragam.';
+  const allReviews = getAllReviews().map((review) => ({
+  ...review,
+  isExample: review.isExample || exampleReviews.includes(review),
+}));
 
-      const list = document.createElement('div');
-      list.className = 'review-list';
-      reviews.forEach((review) => list.append(reviewCard(review, showAll)));
+  openModal('Semua Review Perantau', (element) => {
+    const paragraph = document.createElement('p');
+    paragraph.className = 'center';
 
-      element.append(paragraph, fictionNote(), list);
+    paragraph.textContent =
+      'Menampilkan ' + allReviews.length +
+      ' pengalaman merantau.';
+
+    const list = document.createElement('div');
+    list.className = 'review-list';
+
+    allReviews.forEach((review) => {
+      list.append(reviewCard(review, showAll));
     });
-  }
+
+    element.append(paragraph);
+
+    if (exampleReviews.length > 0) {
+      element.append(fictionNote());
+    }
+
+    element.append(list);
+  });
+}
 
   document
-    .getElementById('homeReviews')
-    .append(...reviews.slice(0, 3).map((review) => reviewCard(review)));
+  .getElementById('homeReviews')
+  .append(
+    ...exampleReviews.slice(0, 3).map((review) => ({
+      ...review,
+      isExample: true,
+    })).map((review) => reviewCard(review))
+  );
   document.getElementById('allReviews').onclick = showAll;
   document.getElementById('play').onclick = () => {
     openModal('Video Lentera Rantau', (element) => {
       const video = document.createElement('iframe');
       video.className = 'merantau-animation-frame';
-      video.src = 'assets/Vid_merantau.mp4';
+      video.src = 'assets/vid_merantau_v3.mp4';
       video.title = 'Video animasi Merantau: sebelum berangkat';
       video.setAttribute('sandbox', 'allow-scripts');
       video.setAttribute('allow', 'autoplay');
       element.append(video);
     });
   };
+  // Mengambil review dari Google Sheets melalui Apps Script
+function loadGoogleReviews() {
+  const scriptUrl =
+    'https://script.google.com/macros/s/AKfycbxAnuFfNkuGCHt3pJ_sZzdLyLas1Hj76UF2nEDdRac9fgGQs8ccYeL9961bSrFMxT7v/exec';
+
+  const callbackName = 'handleLenteraReviews';
+
+  window[callbackName] = function (data) {
+    if (!data || !data.success || !Array.isArray(data.reviews)) {
+      console.error('Data review tidak dapat dimuat.');
+      return;
+    }
+
+    realReviews = data.reviews.map((item, index) => ({
+      id: 'google-' + index,
+      name: item.name || 'Anonim',
+      origin: item.origin || '-',
+      destination: item.destination || '-',
+      duration: item.duration || '-',
+      text: item.experience || '',
+      culture: item.culture || '',
+      rating: null,
+      isExample: false,
+    }));
+
+    // Tampilkan ulang tiga review pertama
+    const container = document.getElementById('homeReviews');
+    const allReviews = getAllReviews();
+
+    container.replaceChildren(
+      ...allReviews.slice(0, 3).map((review) => reviewCard(review))
+    );
+  };
+
+  const script = document.createElement('script');
+  script.src =
+    scriptUrl + '?callback=' + callbackName;
+
+  script.onerror = function () {
+    console.error('Gagal menghubungkan website dengan Google Sheets.');
+  };
+
+  document.body.appendChild(script);
+}
+
+// Jalankan koneksi
+loadGoogleReviews();
 })();

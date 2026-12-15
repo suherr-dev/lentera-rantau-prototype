@@ -81,6 +81,20 @@
     'Papua Barat Daya': [632788, null],
     'Papua Pegunungan': [1481059, null],
   };
+  const minangPopulationByProvince = {
+    'Sumatera Barat': { count: 4281439, nationalShare: 0.662483232660958 },
+    Riau: { count: 624145, nationalShare: 0.0965763140031129 },
+    'Sumatera Utara': { count: 345403, nationalShare: 0.0534455111963041 },
+    'DKI Jakarta': { count: 305538, nationalShare: 0.0472770491238198 },
+    'Jawa Barat': { count: 202203, nationalShare: 0.0312876341561199 },
+    Jambi: { count: 168947, nationalShare: 0.0261418076278492 },
+    'Kepulauan Riau': { count: 156770, nationalShare: 0.0242576144105424 },
+    Banten: { count: 86217, nationalShare: 0.01334068215624 },
+    Bengkulu: { count: 73333, nationalShare: 0.0113470921577362 },
+    'Sumatera Selatan': { count: 69996, nationalShare: 0.0108307455398375 },
+    Lampung: { count: 69884, nationalShare: 0.0108134153567776 },
+  };
+  const minangPopulationOtherProvinces = 78838;
   const diasporaByCity = {
     Medan: { level: 'high', count: 181403 },
     Pekanbaru: { level: 'high', count: 343121 },
@@ -503,6 +517,13 @@
     return formatPopulation(value);
   }
 
+  function formatNationalShare(value) {
+    return new Intl.NumberFormat('id-ID', {
+      style: 'percent',
+      maximumFractionDigits: 2,
+    }).format(value);
+  }
+
   function populationCategory(value) {
     if (value != null && value > 10000000) {
       return 'red';
@@ -599,6 +620,20 @@
       'Penduduk provinsi (Dukcapil Semester I 2026): ' +
       formatPopulation(capital.dukcapil2026);
     popup.append(currentPopulation);
+
+    const minangData = minangPopulationByProvince[capital.province];
+    const minangPopulation = document.createElement('p');
+    minangPopulation.className = 'capital-popup-minang';
+    minangPopulation.textContent = minangData
+      ? 'Penduduk Minangkabau (BPS SP2010): ' +
+        formatPopulation(minangData.count) +
+        ' (' +
+        formatNationalShare(minangData.nationalShare) +
+        ' dari total nasional)'
+      : 'Penduduk Minangkabau (BPS SP2010): tidak dirinci per provinsi; termasuk agregat provinsi lainnya ' +
+        formatPopulation(minangPopulationOtherProvinces) +
+        '.';
+    popup.append(minangPopulation);
 
     const populationCategoryDescription = document.createElement('p');
     populationCategoryDescription.className = 'capital-popup-category';
@@ -803,19 +838,18 @@
         },
       ).addTo(leafletMap);
 
+      const markerIcon = L.icon({
+        iconUrl: 'assets/logo%20map.png',
+        alt: 'Penanda ibu kota provinsi',
+        iconSize: [32, 32],
+        iconAnchor: [16, 29],
+        popupAnchor: [0, -27],
+        tooltipAnchor: [0, -25],
+      });
+
       capitals.forEach((capital) => {
-        const category = populationCategory(capital.dukcapil2026);
-        const icon = L.divIcon({
-          className: 'capital-marker-shell',
-          html:
-            '<span class="capital-marker-dot population-' +
-            category +
-            '"></span>',
-          iconSize: [18, 18],
-          iconAnchor: [9, 9],
-        });
         const marker = L.marker([capital.lat, capital.lon], {
-          icon,
+          icon: markerIcon,
           title: capital.city,
           alt: capital.city,
         }).addTo(leafletMap);
@@ -914,6 +948,15 @@ requestAnimationFrame(() => {
         'people',
         'Total penduduk',
         formatCompactPopulation(capital.dukcapil2026),
+      );
+      const minangData = minangPopulationByProvince[capital.province];
+      appendCapitalStat(
+        button,
+        'people',
+        'Masyarakat Minang (SP2010)',
+        minangData
+          ? formatCompactPopulation(minangData.count)
+          : 'Tidak dirinci',
       );
       appendCapitalStat(
         button,
@@ -1021,6 +1064,44 @@ requestAnimationFrame(() => {
     }
   };
 
+  function initializeWorldMap() {
+    const status = $('worldMapStatus');
+    if (!window.L) {
+      status.textContent =
+        'Leaflet gagal dimuat. Periksa koneksi internet untuk membuka peta dunia.';
+      status.classList.add('map-status-error');
+      return;
+    }
+
+    const worldMap = L.map('worldMap', {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      attributionControl: true,
+      minZoom: 2,
+      maxZoom: 12,
+    }).setView([18, 0], 2);
+
+    const worldTiles = L.tileLayer(
+      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {
+        maxZoom: 19,
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+      },
+    );
+    worldTiles.once('load', () => {
+      status.hidden = true;
+    });
+    worldTiles.once('tileerror', () => {
+      status.textContent =
+        'Peta dunia tidak dapat dimuat sepenuhnya. Periksa koneksi internet.';
+      status.classList.add('map-status-error');
+      status.hidden = false;
+    });
+    worldTiles.addTo(worldMap);
+  }
+
+  initializeWorldMap();
   window.addEventListener('lentera:search', () => showSearch());
   const params = new URLSearchParams(window.location.search);
   const requestedCity = params.get('capital');
