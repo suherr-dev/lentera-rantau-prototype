@@ -401,8 +401,9 @@
     openModal('Video Lentera Rantau', (element) => {
       const video = document.createElement('iframe');
       video.className = 'merantau-animation-frame';
-      video.src = 'assets/merantau-video.html';
+      video.src = 'assets/Vid_merantau.mp4';
       video.title = 'Video animasi Merantau: sebelum berangkat';
+      video.poster = 'assets/lentera-rantau-poster.png';
       video.setAttribute('sandbox', 'allow-scripts');
       video.setAttribute('allow', 'autoplay');
       element.append(video);
